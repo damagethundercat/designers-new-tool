@@ -1,0 +1,1928 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>디자이너를 위한 *새로운* 도구 — Instagram Carousel (6 Artboards · 1080×1350)</title>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+  <style>
+    :root {
+      --canvas-bg: #e7e7e3;
+      --paper: #ffffff;
+      --ink: #13151a;
+      --muted: #686b72;
+      --line: rgba(19, 21, 26, 0.12);
+      --accent: #47a6ff;
+      --accent-soft: #78dcff;
+      --accent-glow: rgba(71, 166, 255, 0.24);
+      --accent-bar: linear-gradient(135deg, #2b8dff 0%, #47a6ff 56%, #7be2ff 100%);
+    }
+    body.pal-1 {
+      --accent: #ea3f17;
+      --accent-soft: #ffb324;
+      --accent-glow: rgba(255, 84, 28, 0.22);
+      --accent-bar: linear-gradient(135deg, #1648e8 0%, #e8451c 62%, #ffbe26 100%);
+    }
+    body.pal-2 {
+      --accent: #8248ff;
+      --accent-soft: #ff9be5;
+      --accent-glow: rgba(154, 96, 255, 0.24);
+      --accent-bar: linear-gradient(135deg, #7444f2 0%, #d46df5 55%, #ffb6df 100%);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      background: var(--canvas-bg);
+      color: var(--ink);
+      font-family: "Pretendard", -apple-system, BlinkMacSystemFont, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .board-strip {
+      display: flex;
+      flex-direction: row;
+      align-items: flex-start;
+      gap: 64px;
+      padding: 64px;
+      width: max-content;
+    }
+
+    /* ============================================================
+       REAL PIXEL ARTBOARD (1080 × 1350 · 4:5 Instagram)
+    ============================================================ */
+    section[data-artboard] {
+      position: relative;
+      flex: none;
+      width: 1080px;
+      height: 1350px;
+      background: var(--paper);
+      overflow: hidden;
+      color: var(--ink);
+    }
+
+    /* Subtle tactile neutral grain behind text on all artboards (pure white preserved) */
+    .slide-grain {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+      opacity: 0.12;
+      mix-blend-mode: multiply;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.28'/%3E%3C/svg%3E");
+    }
+
+    /* Transparent WebGL2 Airbrush Metaball Overlay (click-through to DOM text!) */
+    .metaball-canvas {
+      position: absolute;
+      inset: 0;
+      width: 1080px;
+      height: 1350px;
+      display: block;
+      z-index: 10;
+      pointer-events: none;
+    }
+    .metaball-canvas.metaball-backdrop {
+      z-index: 2;
+    }
+    .metaball-canvas.metaball-week-mid {
+      z-index: 8;
+    }
+
+    /* ============================================================
+       SLIDE 01: COVER (Real Editable DOM Type + Live WebGL2 Refraction)
+    ============================================================ */
+    .cover-layer {
+      position: relative;
+      width: 1080px;
+      height: 1350px;
+      z-index: 2;
+    }
+    .cover-line {
+      position: absolute;
+      left: 0;
+      width: 1080px;
+      text-align: center;
+      color: #13151a;
+      line-height: 1;
+      letter-spacing: -0.02em;
+      white-space: nowrap;
+    }
+    .cover-line-1 {
+      top: 285px;
+      font-size: 140px;
+      font-weight: 800;
+    }
+    .cover-line-2 {
+      top: 449px;
+      font-size: 152px;
+      font-weight: 800;
+    }
+    .cover-line-3 {
+      top: 627px;
+      font-size: 182px;
+      font-weight: 900;
+    }
+    .cover-line-4 {
+      top: 834px;
+      font-size: 242px;
+      font-weight: 900;
+    }
+    .cover-plus {
+      position: absolute;
+      left: 50%;
+      top: 1168px;
+      transform: translateX(-50%);
+      width: 40px;
+      height: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #13151a;
+    }
+    .cover-plus svg {
+      width: 40px;
+      height: 40px;
+      display: block;
+      overflow: visible;
+    }
+
+    /* ============================================================
+       SLIDE 02: OVERVIEW & TARGET (Freeform Asymmetric Editorial + Living Organic Metaball)
+    ============================================================ */
+    .ov-layer {
+      position: relative;
+      z-index: 2;
+      width: 1080px;
+      height: 1350px;
+    }
+    .ov-eyebrow {
+      position: absolute;
+      left: 76px;
+      top: 82px;
+      color: var(--accent);
+      font-family: "Pretendard", -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+    .ov-intro {
+      position: absolute;
+      left: 332px;
+      top: 132px;
+      width: 672px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+    .ov-copy {
+      color: #151820;
+      word-break: keep-all;
+    }
+    .ov-section-head {
+      display: flex;
+      align-items: baseline;
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+    .ov-idx {
+      font-family: "Pretendard", -apple-system, BlinkMacSystemFont, sans-serif;
+      color: rgba(71, 166, 255, 0.68);
+    }
+    .ov-label {
+      color: var(--accent);
+    }
+    .ov-target {
+      position: absolute;
+      left: 76px;
+      top: 776px;
+      width: 720px;
+    }
+    .ov-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .ov-list li {
+      color: #161920;
+      word-break: keep-all;
+    }
+
+    /* ============================================================
+       SLIDE 03: TUTORS (Freeform Staggered Editorial + Continuing Organic Metaballs)
+    ============================================================ */
+    .t3-layer {
+      position: relative;
+      z-index: 2;
+      width: 1080px;
+      height: 1350px;
+    }
+    .t3-tutor-1 {
+      position: absolute;
+      left: 76px;
+      top: 86px;
+      width: 700px;
+    }
+    .t3-tutor-2 {
+      position: absolute;
+      left: 324px;
+      top: 690px;
+      width: 680px;
+    }
+    .ov-when {
+      position: absolute;
+      left: 332px;
+      top: 1072px;
+      width: 616px;
+    }
+    /* Venue line was hidden by hand on the board; kept hidden after the move */
+    .ov-when .ov-venue {
+      display: none;
+    }
+    .ov-tutor-block {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .ov-tutor-name {
+      color: #161920;
+    }
+    .ov-tutor-desc {
+      color: #353a45;
+      word-break: keep-all;
+    }
+    .ov-sched-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .ov-sched-list li {
+      color: #161920;
+    }
+    .ov-venue {
+      margin-top: 16px;
+      color: #4f5563;
+    }
+
+    /* ============================================================
+       SLIDES 03–07: SHARED EDITORIAL DESIGN SYSTEM (Real 1080×1350 px)
+    ============================================================ */
+    .ed {
+      position: relative;
+      z-index: 2;
+      width: 1080px;
+      height: 1350px;
+      padding: 78px 74px 68px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      color: var(--ink);
+      overflow: hidden;
+    }
+
+    /* Ambient Airbrush Accent Orbs (CSS soft volumetric glow matching Cover) */
+    .air-orb {
+      position: absolute;
+      border-radius: 50%;
+      pointer-events: none;
+      filter: blur(4px);
+      background: radial-gradient(circle at 32% 30%,
+        rgba(255,255,255,0.78) 0%,
+        var(--accent-soft) 28%,
+        var(--accent) 72%,
+        rgba(250,249,246,0) 100%);
+      box-shadow: 0 34px 60px var(--accent-glow);
+      opacity: 0.9;
+    }
+    .air-mist {
+      position: absolute;
+      border-radius: 50%;
+      pointer-events: none;
+      background: radial-gradient(circle, var(--accent-glow) 0%, rgba(255,255,255,0) 70%);
+    }
+
+    /* Slide 03: Manifesto / Concept */
+    .ed-eyebrow {
+      font-family: "Pretendard", -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 24px;
+      letter-spacing: 0.04em;
+      color: var(--accent);
+      font-weight: 600;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: relative;
+      z-index: 2;
+    }
+    .s3-hero {
+      margin-top: 64px;
+      display: flex;
+      flex-direction: column;
+      gap: 48px;
+      position: relative;
+      z-index: 2;
+    }
+    .s3-quote {
+      font-size: 69px;
+      font-weight: 800;
+      line-height: 1.24;
+      letter-spacing: -0.035em;
+    }
+    .s3-quote em {
+      font-style: normal;
+      color: var(--accent);
+    }
+    .s3-compare {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 32px;
+      margin-top: 22px;
+    }
+    .s3-box {
+      border: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.72);
+      backdrop-filter: blur(8px);
+      padding: 45px 41px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+    .s3-box.hl {
+      border-color: rgba(15, 98, 255, 0.32);
+      box-shadow: 0 27px 65px var(--accent-glow);
+    }
+    .s3-tag {
+      font-family: "Pretendard", -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 22px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+    .s3-box.hl .s3-tag { color: var(--accent); }
+    .s3-box h4 {
+      font-size: 39px;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      line-height: 1.3;
+    }
+    .s3-box p {
+      font-size: 26px;
+      line-height: 1.58;
+      color: #42454c;
+      word-break: keep-all;
+    }
+    .s3-foot {
+      border-top: 1px solid var(--line);
+      padding-top: 34px;
+      font-size: 26px;
+      line-height: 1.62;
+      color: #363940;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 44px;
+      position: relative;
+      z-index: 2;
+    }
+
+    /* Slides 04–06: Week Curriculum (Frameless Editorial Plates + Giant Scaled 01-Style 3D Metaballs) */
+    .wk-layer {
+      position: relative;
+      width: 1080px;
+      height: 1350px;
+    }
+    .wk-head {
+      position: absolute;
+      left: 74px;
+      top: 72px;
+      display: flex;
+      align-items: baseline;
+      gap: 26px;
+      z-index: 12;
+    }
+    .wk-num {
+      color: #13151a;
+    }
+    .wk-title {
+      color: var(--accent);
+    }
+    .wk-stage {
+      position: absolute;
+      inset: 0;
+      z-index: 4;
+    }
+    /* Frameless raw editorial plate (zero Polaroid border, clean exhibition typography below) */
+    .plate {
+      position: absolute;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .plate-media {
+      min-height: 0;
+      width: 100%;
+      flex: 1;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: "Pretendard", -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 22px;
+      font-weight: 500;
+      line-height: 1.54;
+      color: #464c58;
+      padding: 24px;
+      text-align: center;
+      word-break: keep-all;
+      background: #eef1f6;
+    }
+    .plate-media.raw-img {
+      padding: 0;
+      background: transparent;
+    }
+    .plate-media.raw-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .plate-media.app-shot {
+      padding: 0;
+      background: transparent;
+      overflow: visible;
+    }
+    .plate-media.app-shot img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+    .plate-media.framed {
+      overflow: visible;
+    }
+    .plate-media.framed img {
+      border-radius: 10px;
+      box-shadow: 0 0 0 1px rgba(19, 21, 26, 0.08), 0 24px 56px -12px rgba(15, 23, 42, 0.20), 0 6px 16px -4px rgba(15, 23, 42, 0.08);
+    }
+    .plate-media.framed.white-card img {
+      background: #ffffff;
+    }
+    .plate-media.framed.overlap img {
+      box-shadow: 0 0 0 1px rgba(150, 160, 180, 0.16), 0 24px 56px -12px rgba(15, 23, 42, 0.30), 0 0 30px rgba(0, 0, 0, 0.34);
+    }
+    .plate-media.multiply-ink {
+      padding: 0;
+      background: transparent;
+    }
+    .plate-media.multiply-ink img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+      mix-blend-mode: multiply;
+    }
+    .plate-media.dark {
+      background: #14171f;
+      color: #dceaff;
+    }
+    .plate-media.grad {
+      background: radial-gradient(circle at 34% 34%, #78dcff, #47a6ff 56%, #0b4dff 100%);
+      color: #ffffff;
+      font-weight: 600;
+    }
+    .plate-cap {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 16px;
+      font-family: "Pretendard", -apple-system, BlinkMacSystemFont, sans-serif;
+      color: #323741;
+    }
+    .plate-cap-left {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+    }
+    .plate-idx {
+      font-family: "Pretendard", -apple-system, BlinkMacSystemFont, sans-serif;
+      color: var(--accent);
+    }
+    .plate-credit {
+      color: #777c86;
+    }
+
+    /* Bottom Giant 01-Style 3D Metaball Summary Band (Pretendard, crisp white over lush 3D volume!) */
+    .wk-band {
+      position: absolute;
+      left: 88px;
+      width: 904px;
+      bottom: 68px;
+      background: transparent;
+      color: #ffffff;
+      padding: 14px 20px;
+      z-index: 12;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      font-family: "Pretendard", -apple-system, BlinkMacSystemFont, sans-serif;
+      text-shadow: 0 2px 18px rgba(7, 36, 134, 0.46), 0 0 26px rgba(10, 56, 188, 0.34);
+    }
+    /* 05/06 follow the manual offset of 04 (see paseo-board-overrides) */
+    [data-artboard="05-week2"] .wk-band,
+    [data-artboard="06-week3"] .wk-band {
+      translate: 0 -40px;
+    }
+    .wk-band-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      font-family: "Pretendard", -apple-system, BlinkMacSystemFont, sans-serif;
+      opacity: 0.96;
+      padding-bottom: 14px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.38);
+    }
+    .wk-band-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-family: "Pretendard", -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+    /* Two lines per week, matching 04 */
+    .wk-band-list li:nth-child(n+3) {
+      display: none;
+    }
+    .wk-band-list li::before {
+      content: "· ";
+      font-weight: 800;
+    }
+
+    .plus-mark {
+      font-family: "Pretendard", -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 36px;
+      font-weight: 400;
+      color: var(--ink);
+      text-align: center;
+      line-height: 1;
+    }
+
+    /* ============================================================
+       TYPE SYSTEM for 02-06 (single source: change sizes here only)
+       Title 60 / Heading 32 / Body 26 / Caption 20, weights 500-600, titles 800
+    ============================================================ */
+    .wk-num, .wk-title {
+      font-size: 60px;
+      line-height: 1;
+      letter-spacing: -0.03em;
+    }
+    .wk-num, .wk-title { font-weight: 800; }
+
+    .ov-label, .ov-tutor-name {
+      font-size: 32px;
+      font-weight: 600;
+      line-height: 1.35;
+      letter-spacing: -0.02em;
+    }
+
+    .ov-copy, .ov-list li, .ov-tutor-desc, .ov-sched-list li, .ov-venue,
+    .wk-band-top, .wk-band-list {
+      font-size: 26px;
+      font-weight: 500;
+      line-height: 1.6;
+      letter-spacing: -0.015em;
+    }
+    .wk-band-top { font-weight: 600; }
+
+    .plate-cap, .plate-credit {
+      font-size: 20px;
+      font-weight: 500;
+      line-height: 1.4;
+      letter-spacing: -0.01em;
+    }
+    .ov-eyebrow, .ov-idx, .plate-idx {
+      font-size: 20px;
+      font-weight: 600;
+      line-height: 1.4;
+      letter-spacing: 0;
+    }
+
+    /* Body text shares one ink on white pages */
+    .ov-copy, .ov-list li, .ov-tutor-desc, .ov-sched-list li { color: #161920; }
+
+    /* Caption height may shift the media box by 1-2px: fill instead of letterboxing */
+    .plate-media.framed:not(.white-card) img { object-fit: cover; }
+  </style>
+  <style id="paseo-board-overrides">
+  [data-artboard="02-overview"] > div.info-layer:nth-of-type(2) > footer.info-footer > span:nth-of-type(2) {
+    display: none !important;
+  }
+  [data-artboard="02-overview"] > div.info-layer:nth-of-type(2) > footer.info-footer > span:nth-of-type(1) {
+    display: none !important;
+  }
+  [data-artboard="02-overview"] .info-footer {
+    display: none !important;
+  }
+  [data-artboard="03-premise"] > div.ed:nth-of-type(2) > div.ed-eyebrow:nth-of-type(3) > span:nth-of-type(2) {
+    display: none !important;
+  }
+  [data-artboard="02-overview"] > div.info-layer:nth-of-type(2) > div.info-sections > div.info-row:nth-of-type(1) > div.info-col:nth-of-type(2) > p.info-lead:nth-of-type(2) {
+    display: none !important;
+  }
+  [data-artboard="02-overview"] .ov-schedule {
+    display: none !important;
+  }
+  [data-artboard="02-overview"] .ov-eyebrow {
+    color: #47a6ff !important;
+    font-size: 32px !important;
+  }
+  [data-artboard="03-tutors"] .ov-venue {
+    display: none !important;
+  }
+  [data-artboard="04-week1"] > div.wk-layer:nth-of-type(2) > div.wk-collage:nth-of-type(2) > div.idx-card:nth-of-type(1) > div.idx-cap:nth-of-type(2) > span:nth-of-type(1) {
+    font-weight: 700 !important;
+  }
+  [data-artboard="04-week1"] > div.wk-layer:nth-of-type(2) > div.wk-band:nth-of-type(3) > ul.wk-band-list > li:nth-of-type(3) {
+    display: none !important;
+  }
+  [data-artboard="06-week3"] > div.wk-layer:nth-of-type(2) > div.wk-stage:nth-of-type(2) > figure.plate:nth-of-type(3) > div.plate-media.app-shot > img {
+    translate: 0px 20px !important;
+  }
+  [data-artboard="06-week3"] > div.wk-layer:nth-of-type(2) > div.wk-stage:nth-of-type(2) > figure.plate:nth-of-type(3) > figcaption.plate-cap {
+    translate: 0px 20px !important;
+  }
+  [data-artboard="04-week1"] .wk-band {
+    translate: 0px -40px !important;
+  }
+  [data-artboard="02-overview"] .ov-when {
+    translate: 122px 0px !important;
+  }
+  [data-artboard="02-overview"] > div.ov-layer:nth-of-type(2) > div.ov-when:nth-of-type(4) > ul.ov-sched-list > li:nth-of-type(1) {
+    font-weight: 500 !important;
+  }
+  [data-artboard="02-overview"] > div.ov-layer:nth-of-type(2) > div.ov-when:nth-of-type(4) > ul.ov-sched-list > li:nth-of-type(2) {
+    font-weight: 500 !important;
+  }
+  [data-artboard="02-overview"] > div.ov-layer:nth-of-type(2) > div.ov-when:nth-of-type(4) > ul.ov-sched-list > li:nth-of-type(3) {
+    font-weight: 500 !important;
+  }
+  [data-artboard="03-tutors"] > div.t3-layer:nth-of-type(2) > div.t3-tutor-1:nth-of-type(1) > div.ov-tutor-block:nth-of-type(2) > p.ov-tutor-desc {
+    line-height: 1.7 !important;
+  }
+  [data-artboard="03-tutors"] > div.t3-layer:nth-of-type(2) > div.t3-tutor-2:nth-of-type(2) > div.ov-tutor-block > p.ov-tutor-desc {
+    line-height: 1.7 !important;
+  }
+  [data-artboard="02-overview"] > div.ov-layer:nth-of-type(2) > div.ov-intro:nth-of-type(2) > p.ov-copy:nth-of-type(1) {
+    line-height: 1.7 !important;
+  }
+  [data-artboard="02-overview"] > div.ov-layer:nth-of-type(2) > div.ov-intro:nth-of-type(2) > p.ov-copy:nth-of-type(2) {
+    line-height: 1.7 !important;
+  }
+  [data-artboard="02-overview"] .ov-intro {
+    translate: -76px 56px !important;
+  }
+  </style>
+</head>
+<body>
+  <main class="board-strip">
+    <!-- ============================================================
+         01 / COVER (Editable DOM Type + Live Transparent WebGL2 Metaball)
+    ============================================================ -->
+    <section data-artboard="01-cover" data-width="1080" data-height="1350">
+      <div class="slide-grain" data-no-refract></div>
+      <div class="cover-layer">
+        <h1 class="cover-line cover-line-1">디자이너를</h1>
+        <p class="cover-line cover-line-2">위한</p>
+        <p class="cover-line cover-line-3">*새로운*</p>
+        <p class="cover-line cover-line-4">도구</p>
+        <div class="cover-plus" aria-label="플러스 마크">
+          <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <line x1="0" y1="20" x2="40" y2="20" stroke="currentColor" stroke-width="3.5"/>
+            <line x1="20" y1="0" x2="20" y2="40" stroke="currentColor" stroke-width="3.5"/>
+          </svg>
+        </div>
+      </div>
+      <canvas id="gl-cover" class="metaball-canvas" width="1080" height="1350"></canvas>
+    </section>
+
+    <!-- ============================================================
+         02 / OVERVIEW & TARGET (Freeform Asymmetric DOM + Living Organic Metaball)
+    ============================================================ -->
+    <section data-artboard="02-overview" data-width="1080" data-height="1350">
+      <div class="slide-grain" data-no-refract></div>
+      <div class="ov-layer">
+        <div class="ov-eyebrow">A *NEW* TOOL FOR DESIGNERS</div>
+
+        <div class="ov-intro">
+          <p class="ov-copy">&lt;디자이너를 위한 *새로운* 도구&gt;는 익숙한 소프트웨어의 문법에 따른 작업 흐름을 깨고, AI 에이전트와 함께 자신의 환경에 최적화된 도구를 직접 설계해보는 워크숍입니다.</p>
+          <p class="ov-copy">3주 동안 가벼운 브라우저 확장 프로그램부터 플러그인, 독립 앱까지 다양한 사례를 연구하고 공유하며, 머릿속 아이디어를 실제 작동하는 도구로 실험해봅니다.</p>
+        </div>
+
+        <div class="ov-target">
+          <div class="ov-section-head">
+            <span class="ov-idx">01</span>
+            <h2 class="ov-label">대상</h2>
+          </div>
+          <ul class="ov-list">
+            <li>* 코딩 에이전트(Codex, Claude Code 등)가 아직 낯선 디자이너</li>
+            <li>* 소프트웨어를 주어진 도구가 아닌 작업 매체로 다뤄보고 싶은 사람</li>
+            <li>* 기존 툴의 제약에 한계를 느끼는 사람</li>
+            <li>* 창작 활동을 위한 환경을 직접 구현해보고 싶은 사람</li>
+          </ul>
+        </div>
+
+        <div class="ov-when">
+          <div class="ov-section-head">
+            <span class="ov-idx">02</span>
+            <h2 class="ov-label">일정 및 시간</h2>
+          </div>
+          <ul class="ov-sched-list">
+            <li>1주 차 · 1월 17일(일) 14:00–16:00 (2시간)</li>
+            <li>2주 차 · 1월 24일(일) 14:00–17:00 (3시간)</li>
+            <li>3주 차 · 1월 31일(일) 14:00–17:00 (3시간)</li>
+          </ul>
+          <p class="ov-venue">서울 마포구 합정동 이요하우스 · 정원 10명 · 대면 진행</p>
+        </div>
+      </div>
+      <canvas id="gl-info" class="metaball-canvas" width="1080" height="1350"></canvas>
+    </section>
+
+    <!-- ============================================================
+         03 / TUTORS (Staggered Editorial DOM + Continuing Organic Metaballs)
+    ============================================================ -->
+    <section data-artboard="03-tutors" data-width="1080" data-height="1350">
+      <div class="slide-grain" data-no-refract></div>
+      <div class="t3-layer">
+        <div class="t3-tutor-1">
+          <div class="ov-section-head">
+            <span class="ov-idx">03</span>
+            <h2 class="ov-label">튜터</h2>
+          </div>
+          <div class="ov-tutor-block">
+            <h3 class="ov-tutor-name">1주차 · 현 (@hyun2xyz)</h3>
+            <p class="ov-tutor-desc">현은 다양한 창작의 방법론을 연구하는 서울 기반의 디렉터로 ‘실패를 통해 자기 이해를 한다’는 문장을 좋아하며, 무엇이든 도전하고 실패하기를 즐긴다. 현재는 이요하우스(@iyohouse), 히얼투필름(@heretofilm), 키요이(@kiyoioffice)를 운영하는 중. 월드 와이드 웹의 공유 철학과 편집 디자인, HTML, 유머 그리고 글짓기를 사랑한다. AI 헤비 유저로서, 월간 서비스 구독료만 42만 원에 달한다. AI와 동시대 디자인 파이프라인을 연구하고 지식의 공유로 지속 가능한 창작 생태계를 만들고자 한다.</p>
+          </div>
+        </div>
+
+        <div class="t3-tutor-2">
+          <div class="ov-tutor-block">
+            <h3 class="ov-tutor-name">2–3주차 · 김용규 (@yooong_k_)</h3>
+            <p class="ov-tutor-desc">디자이너 혹은 테크니션. 지면과 화면 위에서 글, 타이포그래피, 그래픽을 다루고, 오픈소스와 코드 기반의 작업을 통해 웹과 UI, 인터랙션, 필요한 시스템을 직접 설계하고 구현한다. 인공지능과 아주 밀접한 관계를 맺고 있다. 이미지 모델과 언어 모델을 넘나들며, 시각 언어와 사고의 한계를 넓히는 실험을 이어가고 있다.</p>
+          </div>
+        </div>
+      </div>
+      <canvas id="gl-tutors" class="metaball-canvas" width="1080" height="1350"></canvas>
+    </section>
+
+    <!-- ============================================================
+         04 / WEEK 1 (Frameless Exhibition Plates + Giant 01-Style 3D Metaballs)
+    ============================================================ -->
+    <section data-artboard="04-week1" data-width="1080" data-height="1350">
+      <div class="slide-grain" data-no-refract></div>
+      <canvas id="gl-week1" class="metaball-canvas metaball-week-mid" width="1080" height="1350"></canvas>
+      <div class="wk-layer">
+        <div class="wk-head">
+          <span class="wk-num">1주차</span>
+          <span class="wk-title">*개념과 원리*</span>
+        </div>
+
+        <div class="wk-stage">
+          <figure class="plate" style="left:74px;top:172px;width:640px;height:306px;">
+            <div class="plate-media raw-img framed">
+              <img src="./assets/week1-fluid.jpg" alt="WebGL Fluid Simulation" />
+            </div>
+            <figcaption class="plate-cap">
+              <span class="plate-cap-left"><span class="plate-idx">A</span><span>WebGL Fluid Simulation</span></span>
+              <span class="plate-credit">PavelDoGreat</span>
+            </figcaption>
+          </figure>
+
+          <figure class="plate" style="left:738px;top:172px;width:268px;height:306px;">
+            <div class="plate-media app-shot framed white-card">
+              <img src="./assets/week1-opensource.png" alt="오픈소스" />
+            </div>
+            <figcaption class="plate-cap">
+              <span class="plate-cap-left"><span class="plate-idx">B</span><span>오픈소스와 교차훈련</span></span>
+            </figcaption>
+          </figure>
+
+          <figure class="plate" style="left:206px;top:540px;width:800px;height:350px;">
+            <div class="plate-media raw-img framed">
+              <img src="./assets/week1-hydra.jpg" alt="Hydra" />
+            </div>
+            <figcaption class="plate-cap">
+              <span class="plate-cap-left"><span class="plate-idx">C</span><span>Hydra</span></span>
+              <span class="plate-credit">Olivia Jack / contributors</span>
+            </figcaption>
+          </figure>
+        </div>
+
+        <div class="wk-band">
+          <div class="wk-band-top">
+            <span>1월 17일(일) 14:00–16:00</span>
+          </div>
+          <ul class="wk-band-list">
+            <li>언어모델과 AI 에이전트의 작동 원리 이해하기</li>
+            <li>오픈소스 생태계와 도구를 바라보는 태도</li>
+            <li>2주차를 위한 코딩 에이전트 기본 환경 확인</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         05 / WEEK 2 (Real Floating App Shots: prompt queue extension + paseo-board)
+    ============================================================ -->
+    <section data-artboard="05-week2" data-width="1080" data-height="1350">
+      <div class="slide-grain" data-no-refract></div>
+      <canvas id="gl-week2" class="metaball-canvas metaball-week-mid" width="1080" height="1350"></canvas>
+      <div class="wk-layer">
+        <div class="wk-head">
+          <span class="wk-num">2주차</span>
+          <span class="wk-title">*설계와 구현*</span>
+        </div>
+
+        <div class="wk-stage">
+          <figure class="plate" style="left:74px;top:172px;width:508px;height:365px;">
+            <div class="plate-media app-shot framed">
+              <img src="./assets/week2-prompt-queue.png" alt="미드저니 프롬프트 큐 확장 프로그램" />
+            </div>
+            <figcaption class="plate-cap">
+              <span class="plate-cap-left"><span class="plate-idx">A</span><span>미드저니 프롬프트 큐</span></span>
+              <span class="plate-credit">확장 프로그램</span>
+            </figcaption>
+          </figure>
+
+          <figure class="plate" style="left:376px;top:548px;width:630px;height:383px;">
+            <div class="plate-media app-shot framed">
+              <img src="./assets/week2-paseo-board.jpg" alt="paseo-board — 디자인 보드 플러그인" />
+            </div>
+            <figcaption class="plate-cap">
+              <span class="plate-cap-left"><span class="plate-idx">B</span><span>paseo-board — 디자인 보드 플러그인</span></span>
+              <span class="plate-credit">플러그인</span>
+            </figcaption>
+          </figure>
+        </div>
+
+        <div class="wk-band">
+          <div class="wk-band-top">
+            <span>1월 24일(일) 14:00–17:00</span>
+          </div>
+          <ul class="wk-band-list">
+            <li>확장 프로그램과 플러그인의 구조와 쓰임</li>
+            <li>실제 작업에서 출발해 첫 도구 만들기</li>
+            <li>에이전트와 대화하며 3시간 안에 내 노트북에서 v0.1 실행</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         06 / WEEK 3 (Frameless Exhibition Plates + Giant 01-Style 3D Metaballs)
+    ============================================================ -->
+    <section data-artboard="06-week3" data-width="1080" data-height="1350">
+      <div class="slide-grain" data-no-refract></div>
+      <canvas id="gl-week3" class="metaball-canvas metaball-week-mid" width="1080" height="1350"></canvas>
+      <div class="wk-layer">
+        <div class="wk-head">
+          <span class="wk-num">3주차</span>
+          <span class="wk-title">*확장과 완성*</span>
+        </div>
+
+        <div class="wk-stage">
+          <figure class="plate" style="left:498px;top:172px;width:508px;height:354px;">
+            <div class="plate-media app-shot framed">
+              <img src="./assets/week3-sietch.png" alt="sietch — 크리에이티브 ADE" />
+            </div>
+            <figcaption class="plate-cap">
+              <span class="plate-cap-left"><span class="plate-idx">A</span><span>sietch — 크리에이티브 ADE</span></span>
+              <span class="plate-credit">독립 앱</span>
+            </figcaption>
+          </figure>
+
+          <figure class="plate" style="left:446px;top:548px;width:560px;height:399px;">
+            <div class="plate-media app-shot framed">
+              <img src="./assets/week3-h3-studio.png" alt="H3 Studio — AI 영상 · VFX 작업실" />
+            </div>
+            <figcaption class="plate-cap" style="padding-left:132px;">
+              <span class="plate-cap-left"><span class="plate-idx">C</span><span>H3 Studio — AI 영상 · VFX 작업실</span></span>
+              <span class="plate-credit">독립 앱</span>
+            </figcaption>
+          </figure>
+
+          <figure class="plate" style="left:74px;top:587px;width:480px;height:360px;">
+            <div class="plate-media app-shot framed overlap">
+              <img src="./assets/week3-sigil-fleece.png" alt="Sigil Form Lab — 프로시저럴 조형 도구" />
+            </div>
+            <figcaption class="plate-cap">
+              <span class="plate-cap-left"><span class="plate-idx">B</span><span>Sigil Form Lab</span></span>
+              <span class="plate-credit">로컬 웹 도구</span>
+            </figcaption>
+          </figure>
+        </div>
+
+        <div class="wk-band">
+          <div class="wk-band-top">
+            <span>1월 31일(일) 14:00–17:00</span>
+          </div>
+          <ul class="wk-band-list">
+            <li>로컬 웹 도구와 독립 앱의 구조와 가능성</li>
+            <li>손에 맞게 최적화하고, 다듬고, 다시 발전시키기</li>
+            <li>워크숍 이후에도 내 작업 환경을 스스로 확장하는 법 공유</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+  (async () => {
+    const params = new URLSearchParams(location.search);
+    const state = {
+      palette: parseInt(params.get("palette") || "0", 10) || 0,
+      paused: params.get("paused") === "1",
+      t: parseFloat(params.get("t") || "6.61") || 6.61,
+    };
+
+    if (state.palette > 0) {
+      document.body.classList.add(`pal-${state.palette}`);
+    }
+
+    await document.fonts.ready;
+
+    // ============================================================
+    // 1. Live DOM → Offscreen 1080×1350 Rasterizer
+    //    Reads actual DOM text nodes, wrapped line rects, and computed styles
+    //    (including any manual tweaks from <style id="paseo-board-overrides">)
+    //    so WebGL2 metaballs refract, Gaussian-blur, and white-glow live DOM text!
+    // ============================================================
+    const ART_W = 1080;
+    const ART_H = 1350;
+
+    function getVisualLines(textNode, range) {
+      const str = textNode.nodeValue || "";
+      if (!str.trim()) return [];
+
+      range.selectNodeContents(textNode);
+      const rects = range.getClientRects();
+      if (rects.length === 0) return [];
+
+      // Fast path: single visual line
+      if (rects.length === 1) {
+        const trimmed = str.trim();
+        if (!trimmed) return [];
+        const startIdx = str.indexOf(trimmed);
+        range.setStart(textNode, startIdx);
+        range.setEnd(textNode, startIdx + trimmed.length);
+        const r = range.getBoundingClientRect();
+        return r.width > 0 ? [{ text: trimmed, rect: r }] : [];
+      }
+
+      // Multi-line wrapped text: split by exact client rect top transitions
+      const lines = [];
+      let lineStart = 0;
+      let lineTop = null;
+      let lineTol = 6;
+
+      for (let i = 0; i < str.length; i++) {
+        const ch = str[i];
+        if (ch === "\n" || ch === "\r") {
+          if (i > lineStart) {
+            const seg = str.slice(lineStart, i).trim();
+            if (seg) {
+              const s0 = str.indexOf(seg, lineStart);
+              range.setStart(textNode, s0);
+              range.setEnd(textNode, s0 + seg.length);
+              const r = range.getBoundingClientRect();
+              if (r.width > 0) lines.push({ text: seg, rect: r });
+            }
+          }
+          lineStart = i + 1;
+          lineTop = null;
+          continue;
+        }
+        range.setStart(textNode, i);
+        range.setEnd(textNode, i + 1);
+        const cr = range.getBoundingClientRect();
+        if (cr.width === 0 && cr.height === 0) continue;
+
+        if (lineTop === null) {
+          lineTop = cr.top;
+          lineTol = Math.max(4, cr.height * 0.45);
+        } else if (Math.abs(cr.top - lineTop) > lineTol) {
+          const seg = str.slice(lineStart, i).trim();
+          if (seg) {
+            const s0 = str.indexOf(seg, lineStart);
+            range.setStart(textNode, s0);
+            range.setEnd(textNode, s0 + seg.length);
+            const r = range.getBoundingClientRect();
+            if (r.width > 0) lines.push({ text: seg, rect: r });
+          }
+          lineStart = i;
+          lineTop = cr.top;
+          lineTol = Math.max(4, cr.height * 0.45);
+        }
+      }
+
+      if (lineStart < str.length) {
+        const seg = str.slice(lineStart).trim();
+        if (seg) {
+          const s0 = str.indexOf(seg, lineStart);
+          range.setStart(textNode, s0);
+          range.setEnd(textNode, s0 + seg.length);
+          const r = range.getBoundingClientRect();
+          if (r.width > 0) lines.push({ text: seg, rect: r });
+        }
+      }
+      return lines;
+    }
+
+    function rasterizeArtboardDomText(artboardEl, targetCanvas) {
+      const ctx = targetCanvas.getContext("2d");
+      ctx.clearRect(0, 0, ART_W, ART_H);
+
+      const boardRect = artboardEl.getBoundingClientRect();
+      if (boardRect.width < 1 || boardRect.height < 1) return "";
+
+      const sx = ART_W / boardRect.width;
+      const sy = ART_H / boardRect.height;
+      const range = document.createRange();
+      const sigParts = [];
+
+      const walker = document.createTreeWalker(artboardEl, NodeFilter.SHOW_TEXT);
+      let node;
+      while ((node = walker.nextNode())) {
+        if (!node.nodeValue || !node.nodeValue.trim()) continue;
+        const el = node.parentElement;
+        if (!el) continue;
+        if (el.closest("script, style, canvas, [data-no-refract]")) continue;
+
+        const cs = getComputedStyle(el);
+        if (cs.display === "none" || cs.visibility === "hidden") continue;
+        const opacity = parseFloat(cs.opacity);
+        if (isNaN(opacity) || opacity <= 0.001) continue;
+
+        const lines = getVisualLines(node, range);
+        if (!lines.length) continue;
+
+        ctx.save();
+        ctx.font = `${cs.fontStyle} ${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`;
+        try {
+          ctx.letterSpacing = cs.letterSpacing === "normal" ? "0px" : cs.letterSpacing;
+        } catch {}
+        ctx.fillStyle = cs.color;
+        ctx.globalAlpha = opacity;
+        ctx.textAlign = "left";
+        ctx.textBaseline = "alphabetic";
+
+        for (const { text, rect } of lines) {
+          const x = (rect.left - boardRect.left) * sx;
+          const rTop = (rect.top - boardRect.top) * sy;
+          const rH = rect.height * sy;
+          const rW = rect.width * sx;
+
+          const m = ctx.measureText(text);
+          const fAsc = m.fontBoundingBoxAscent;
+          const fDesc = m.fontBoundingBoxDescent;
+          const fontBoxH = (fAsc > 0 && fDesc >= 0) ? (fAsc + fDesc) : 0;
+
+          if (fontBoxH > 0 && Math.abs(rH - fontBoxH) > fontBoxH * 0.12 && m.width > 1) {
+            // Handle explicit CSS transform scale on an individual text element
+            const elemScaleX = rW / m.width;
+            const elemScaleY = rH / fontBoxH;
+            ctx.save();
+            ctx.translate(x, rTop);
+            ctx.scale(elemScaleX, elemScaleY);
+            ctx.fillText(text, 0, fAsc);
+            ctx.restore();
+          } else {
+            const yBase = fontBoxH > 0
+              ? rTop + (rH - fontBoxH) * 0.5 + fAsc
+              : rTop + rH * 0.78;
+            ctx.fillText(text, x, yBase);
+          }
+
+          sigParts.push(`${text}|${x.toFixed(1)},${rTop.toFixed(1)},${rW.toFixed(1)},${rH.toFixed(1)}|${cs.fontSize}|${cs.fontWeight}|${cs.letterSpacing}|${cs.color}`);
+        }
+        ctx.restore();
+      }
+
+      // Also rasterize inline vector SVG icons (e.g., Cover tool mark) cleanly via Path2D
+      for (const svg of artboardEl.querySelectorAll("svg")) {
+        if (svg.closest("[data-no-refract]")) continue;
+        const cs = getComputedStyle(svg);
+        if (cs.display === "none" || cs.visibility === "hidden") continue;
+        const sr = svg.getBoundingClientRect();
+        if (sr.width < 1 || sr.height < 1) continue;
+        const vb = (svg.getAttribute("viewBox") || `0 0 ${sr.width} ${sr.height}`).trim().split(/[\s,]+/).map(Number);
+        const [vbx, vby, vbw, vbh] = vb.length === 4 ? vb : [0, 0, sr.width, sr.height];
+        const ox = (sr.left - boardRect.left) * sx;
+        const oy = (sr.top - boardRect.top) * sy;
+        const ow = sr.width * sx;
+        const oh = sr.height * sy;
+
+        ctx.save();
+        ctx.translate(ox, oy);
+        ctx.scale(ow / Math.max(vbw, 1), oh / Math.max(vbh, 1));
+        ctx.translate(-vbx, -vby);
+        const ink = cs.color || "#13151a";
+        ctx.strokeStyle = ink;
+        ctx.fillStyle = ink;
+
+        for (const el of svg.querySelectorAll("path, line, circle, rect")) {
+          const stroke = el.getAttribute("stroke");
+          const fill = el.getAttribute("fill");
+          const sw = parseFloat(el.getAttribute("stroke-width") || "2");
+          ctx.lineWidth = sw;
+          ctx.lineJoin = el.getAttribute("stroke-linejoin") || "miter";
+          ctx.lineCap = el.getAttribute("stroke-linecap") || "butt";
+
+          let p2d = null;
+          if (el.tagName === "path") {
+            p2d = new Path2D(el.getAttribute("d") || "");
+          } else if (el.tagName === "line") {
+            p2d = new Path2D();
+            p2d.moveTo(parseFloat(el.getAttribute("x1") || 0), parseFloat(el.getAttribute("y1") || 0));
+            p2d.lineTo(parseFloat(el.getAttribute("x2") || 0), parseFloat(el.getAttribute("y2") || 0));
+          } else if (el.tagName === "circle") {
+            p2d = new Path2D();
+            p2d.arc(parseFloat(el.getAttribute("cx") || 0), parseFloat(el.getAttribute("cy") || 0), parseFloat(el.getAttribute("r") || 0), 0, Math.PI * 2);
+          } else if (el.tagName === "rect") {
+            p2d = new Path2D();
+            p2d.rect(parseFloat(el.getAttribute("x") || 0), parseFloat(el.getAttribute("y") || 0), parseFloat(el.getAttribute("width") || 0), parseFloat(el.getAttribute("height") || 0));
+          }
+          if (p2d) {
+            if (fill && fill !== "none") ctx.fill(p2d);
+            if (stroke && stroke !== "none") ctx.stroke(p2d);
+          }
+        }
+        ctx.restore();
+        sigParts.push(`svg|${ox.toFixed(1)},${oy.toFixed(1)},${ow.toFixed(1)},${oh.toFixed(1)}|${ink}`);
+      }
+      return sigParts.join(";");
+    }
+
+    // Lightweight plate rasterizer for Slides 04–06 so 3D metaballs subtly refract
+    // real embedded images & plate corners underneath without losing 01-cover's 3D volume!
+    function rasterizeWeekCards(artboardEl, targetCanvas) {
+      const ctx = targetCanvas.getContext("2d");
+      ctx.clearRect(0, 0, ART_W, ART_H);
+
+      const boardRect = artboardEl.getBoundingClientRect();
+      if (boardRect.width < 1 || boardRect.height < 1) return "";
+      const sx = ART_W / boardRect.width;
+      const sy = ART_H / boardRect.height;
+      const sigParts = [];
+
+      const rectOf = (el) => {
+        const r = el.getBoundingClientRect();
+        return {
+          x: (r.left - boardRect.left) * sx,
+          y: (r.top - boardRect.top) * sy,
+          w: r.width * sx,
+          h: r.height * sy,
+        };
+      };
+
+      for (const media of artboardEl.querySelectorAll(".plate-media")) {
+        const cs = getComputedStyle(media);
+        if (cs.display === "none" || cs.visibility === "hidden") continue;
+        const vr = rectOf(media);
+        const img = media.querySelector("img");
+        if (img && img.complete && img.naturalWidth > 0 && location.protocol !== "file:") {
+          try {
+            ctx.drawImage(img, vr.x, vr.y, vr.w, vr.h);
+            sigParts.push(`img|${vr.x.toFixed(0)},${vr.y.toFixed(0)},${vr.w.toFixed(0)},${vr.h.toFixed(0)}`);
+          } catch {}
+        } else if (img) {
+          // Under file:// protocol, drawImage taints the 2D canvas and blocks WebGL texImage2D;
+          // use a clean optical silhouette fallback so refraction works under file://, srcdoc & http://!
+          if (!media.classList.contains("multiply-ink")) {
+            ctx.fillStyle = "#191c26";
+            ctx.fillRect(vr.x, vr.y, vr.w, vr.h);
+          }
+          sigParts.push(`imgf|${vr.x.toFixed(0)},${vr.y.toFixed(0)},${vr.w.toFixed(0)},${vr.h.toFixed(0)}`);
+        } else if (media.classList.contains("dark")) {
+          ctx.fillStyle = "#14171f";
+          ctx.fillRect(vr.x, vr.y, vr.w, vr.h);
+          sigParts.push(`d|${vr.x.toFixed(0)},${vr.y.toFixed(0)},${vr.w.toFixed(0)},${vr.h.toFixed(0)}`);
+        } else if (media.classList.contains("grad")) {
+          const g = ctx.createRadialGradient(vr.x + vr.w * 0.34, vr.y + vr.h * 0.34, 12, vr.x + vr.w * 0.5, vr.y + vr.h * 0.5, Math.max(vr.w, vr.h) * 0.72);
+          g.addColorStop(0, "#78dcff");
+          g.addColorStop(0.56, "#47a6ff");
+          g.addColorStop(1, "#0b4dff");
+          ctx.fillStyle = g;
+          ctx.fillRect(vr.x, vr.y, vr.w, vr.h);
+          sigParts.push(`g|${vr.x.toFixed(0)},${vr.y.toFixed(0)},${vr.w.toFixed(0)},${vr.h.toFixed(0)}`);
+        } else {
+          ctx.fillStyle = "#e6ebf3";
+          ctx.fillRect(vr.x, vr.y, vr.w, vr.h);
+          sigParts.push(`l|${vr.x.toFixed(0)},${vr.y.toFixed(0)},${vr.w.toFixed(0)},${vr.h.toFixed(0)}`);
+        }
+      }
+      return sigParts.join(";");
+    }
+
+    // ============================================================
+    // 2. Transparent WebGL2 Airbrush Metaball Shader
+    //    (v4 material + optical refraction & WHITE GLOW,
+    //     composited over live editable DOM text with zero seam!)
+    // ============================================================
+    const VS = `#version 300 es
+      in vec2 aPos;
+      out vec2 vUv;
+      void main() {
+        vUv = aPos * 0.5 + 0.5;
+        gl_Position = vec4(aPos, 0.0, 1.0);
+      }
+    `;
+
+    const FS = `#version 300 es
+      precision highp float;
+      in vec2 vUv;
+      out vec4 fragColor;
+
+      const float TAU = 6.28318530718;
+
+      uniform vec2 uRes;
+      uniform float uTime;
+      uniform int uPalette;
+      uniform int uScene; // 0=Cover, 1=Overview, 2=Tutors, 3=Week1, 4=Week2, 5=Week3
+      uniform sampler2D uTypeTex;
+
+      float hash12(vec2 p) {
+        vec3 p3 = fract(vec3(p.xyx) * 0.1031);
+        p3 += dot(p3, p3.yzx + 33.33);
+        return fract((p3.x + p3.y) * p3.z);
+      }
+
+      float ign(vec2 fragCoord) {
+        return fract(52.9829189 * fract(dot(fragCoord, vec2(0.06711056, 0.00583715))));
+      }
+
+      float smin(float a, float b, float k) {
+        float h = clamp(0.5 + 0.5 * (b - a) / max(k, 0.0001), 0.0, 1.0);
+        return mix(b, a, h) - k * h * (1.0 - h);
+      }
+
+      vec2 safeClamp(vec2 p, float rad) {
+        vec2 lim = vec2(0.75, 0.93) - vec2(rad + 0.08);
+        return lim * tanh(p / max(lim, vec2(0.05)));
+      }
+
+      // Linear inside the artboard, soft-clamping only near the outer margin so
+      // corner multi-lobe organisms keep their crisp concave waists & pinched necks!
+      vec2 softEdge(vec2 p, float rad) {
+        vec2 lim = vec2(0.76, 0.94) - vec2(rad + 0.045);
+        vec2 s = sign(p);
+        vec2 a = abs(p);
+        vec2 knee = lim * 0.78;
+        vec2 excess = max(a - knee, vec2(0.0));
+        vec2 span = max(lim - knee, vec2(0.02));
+        return s * (min(a, knee) + span * tanh(excess / span));
+      }
+
+      float mapCover(vec3 p, float ph) {
+        // 100% pure approved Cover metaball (plush 3D overlapping volumes + generous smin + 2 budding satellites!)
+        float sc = 1.23;
+        float k = mix(0.12, 0.34, 0.15) * sc;
+
+        vec2 drift = vec2(
+          sin(ph) * 0.22 + sin(ph * 2.0) * 0.06,
+          cos(ph) * 0.25 - 0.02
+        );
+        float spread = 1.0 + 0.34 * pow(0.5 - 0.5 * cos(ph - 0.9), 1.6);
+
+        float r0 = (0.210 + 0.022 * sin(ph * 2.0)) * sc;
+        vec2 xy0 = safeClamp(drift + vec2(-0.20 * cos(ph) - 0.08, 0.22 * sin(ph) + 0.14) * spread, r0);
+        vec3 c0 = vec3(xy0, 0.14 * sin(ph));
+
+        float r1 = (0.200 + 0.020 * cos(ph * 2.0 + 1.1)) * sc;
+        vec2 xy1 = safeClamp(drift + vec2(0.24 * cos(ph - 0.6) + 0.07, 0.12 * sin(ph * 2.0) + 0.04) * spread, r1);
+        vec3 c1 = vec3(xy1, -0.15 * cos(ph));
+
+        float r2 = (0.190 + 0.018 * sin(ph + 2.2)) * sc;
+        vec2 xy2 = safeClamp(drift + vec2(-0.08 * sin(ph * 2.0) - 0.04, -0.25 * cos(ph - 0.4) - 0.08) * spread, r2);
+        vec3 c2 = vec3(xy2, 0.13 * cos(ph * 2.0));
+
+        float r3 = (0.160 - 0.036 * (spread - 1.0) * 2.3) * sc;
+        vec2 xy3 = safeClamp(drift + vec2(0.14 * sin(ph + 1.5), -0.14 * sin(ph * 2.0 + 0.8)) * spread, r3);
+        vec3 c3 = vec3(xy3, -0.11 * sin(ph * 2.0));
+
+        float r4 = (0.152 + 0.016 * cos(ph - 1.0)) * sc;
+        vec2 xy4 = safeClamp(drift + vec2(-0.26 * sin(ph + 0.4), -0.18 * cos(ph + 1.2)) * spread, r4);
+        vec3 c4 = vec3(xy4, 0.16 * sin(ph + 1.0));
+
+        float r5 = (0.108 + 0.012 * sin(ph * 2.0 + 0.5)) * sc;
+        vec2 xy5 = safeClamp(
+          vec2(0.36 * cos(ph + 0.8) + 0.08 * sin(ph * 2.0), 0.44 * sin(ph + 0.8) + 0.05),
+          r5
+        );
+        vec3 c5 = vec3(xy5, 0.12 * cos(ph));
+
+        float r6 = (0.095 + 0.012 * cos(ph * 2.0 + 1.8)) * sc;
+        vec2 xy6 = safeClamp(
+          vec2(-0.34 * sin(ph - 0.5) - 0.05, -0.44 * cos(ph - 0.5) - 0.04),
+          r6
+        );
+        vec3 c6 = vec3(xy6, -0.12 * sin(ph));
+
+        vec3 zS = vec3(1.0, 1.0, 1.08);
+        float d = (length((p - c0) * zS) - r0) / 1.08;
+        d = smin(d, (length((p - c1) * zS) - r1) / 1.08, k);
+        d = smin(d, (length((p - c2) * zS) - r2) / 1.08, k);
+        d = smin(d, (length((p - c3) * zS) - r3) / 1.08, k * 0.92);
+        d = smin(d, (length((p - c4) * zS) - r4) / 1.08, k * 0.92);
+        d = smin(d, (length((p - c5) * zS) - r5) / 1.08, k * 0.62);
+        d = smin(d, (length((p - c6) * zS) - r6) / 1.08, k * 0.62);
+        return d;
+      }
+
+      float mapOverviewOrbs(vec3 p, float ph) {
+        // Slide 02: Built with 01-cover's EXACT plush 3D volumetric DNA!
+        // ONE sculptural 3D cloud-organism in the open center-diagonal (5 heavily overlapping 3D spheres
+        // with generous k = 0.178 & z-depth relief ±0.14) + 2 budding satellites emerging & re-absorbing!
+        vec3 zS = vec3(1.0, 1.0, 1.08);
+        float k = 0.178;
+
+        vec2 center = vec2(0.30 + 0.11 * sin(ph), 0.04 + 0.06 * cos(ph));
+        float spread = 1.0 + 0.28 * pow(0.5 - 0.5 * cos(ph - 0.5), 1.5);
+
+        float r0 = 0.205 + 0.018 * sin(ph * 2.0);
+        vec3 c0 = vec3(softEdge(center + vec2(-0.15 * cos(ph) - 0.08,  0.08 * sin(ph) + 0.06) * spread, r0),  0.13 * sin(ph));
+
+        float r1 = 0.192 + 0.016 * cos(ph * 2.0 + 1.0);
+        vec3 c1 = vec3(softEdge(center + vec2( 0.18 * cos(ph - 0.5) + 0.10, -0.06 * sin(ph) - 0.02) * spread, r1), -0.14 * cos(ph));
+
+        float r2 = 0.172 + 0.015 * sin(ph + 2.1);
+        vec3 c2 = vec3(softEdge(center + vec2(-0.04 * sin(ph * 2.0) + 0.02, -0.15 * cos(ph - 0.4) - 0.06) * spread, r2),  0.12 * cos(ph * 2.0));
+
+        float r3 = 0.148 + 0.014 * cos(ph - 0.9);
+        vec3 c3 = vec3(softEdge(center + vec2(-0.22 * sin(ph + 0.4) - 0.10,  0.09 * cos(ph + 1.1) + 0.04) * spread, r3), -0.11 * sin(ph));
+
+        float r4 = 0.142 + 0.014 * sin(ph * 2.0 + 0.4);
+        vec3 c4 = vec3(softEdge(center + vec2( 0.20 * sin(ph + 1.4) + 0.08, -0.14 * sin(ph * 2.0) - 0.05) * spread, r4),  0.14 * sin(ph + 1.0));
+
+        // 2 iconic 01-style budding droplets (upper-left & lower-right, pulling out and melting back in!)
+        float r5 = 0.092 + 0.010 * sin(ph * 2.0 + 0.6);
+        vec3 c5 = vec3(softEdge(center + vec2(-0.34 - 0.08 * cos(ph + 0.7), 0.24 + 0.10 * sin(ph + 0.7)), r5), 0.11 * cos(ph));
+
+        float r6 = 0.098 + 0.010 * cos(ph * 2.0 + 1.6);
+        vec3 c6 = vec3(softEdge(vec2(0.58 + 0.07 * sin(ph - 0.4), -0.50 + 0.12 * cos(ph - 0.4)), r6), -0.10 * sin(ph));
+
+        float d = (length((p - c0) * zS) - r0) / 1.08;
+        d = smin(d, (length((p - c1) * zS) - r1) / 1.08, k);
+        d = smin(d, (length((p - c2) * zS) - r2) / 1.08, k);
+        d = smin(d, (length((p - c3) * zS) - r3) / 1.08, k * 0.92);
+        d = smin(d, (length((p - c4) * zS) - r4) / 1.08, k * 0.92);
+        d = smin(d, (length((p - c5) * zS) - r5) / 1.08, k * 0.62);
+        d = smin(d, (length((p - c6) * zS) - r6) / 1.08, k * 0.65);
+        return d;
+      }
+
+      float mapTutorsOrbs(vec3 p, float ph) {
+        // Slide 03: Two lush 01-cover-DNA sculptural 3D bodies + 1 buoyant upper-right pearl bud
+        // (generous k & real z-depth relief so each feels plush & monumental like Cover!)
+        vec3 zS = vec3(1.0, 1.0, 1.08);
+
+        // Body A: Mid-left plush 3D cloud-organism (4 heavily overlapping spheres + 1 top/bottom budding droplet)
+        vec2 aC = vec2(-0.53 + 0.04 * sin(ph), -0.24 + 0.06 * cos(ph));
+        float aSp = 1.0 + 0.24 * pow(0.5 - 0.5 * cos(ph - 0.3), 1.5);
+        float kA = 0.145;
+
+        float ra0 = 0.142 + 0.012 * sin(ph * 2.0);
+        vec3 a0 = vec3(softEdge(aC + vec2(-0.04 * cos(ph),  0.07 * sin(ph) + 0.04) * aSp, ra0),  0.12 * sin(ph));
+        float ra1 = 0.132 + 0.012 * cos(ph + 1.0);
+        vec3 a1 = vec3(softEdge(aC + vec2( 0.06 * sin(ph), -0.10 * cos(ph) - 0.05) * aSp, ra1), -0.12 * cos(ph));
+        float ra2 = 0.114 + 0.010 * sin(ph * 2.0 + 1.4);
+        vec3 a2 = vec3(softEdge(aC + vec2(-0.08 * sin(ph + 0.6), -0.04 * cos(ph) - 0.02) * aSp, ra2), 0.10 * cos(ph * 2.0));
+        float ra3 = 0.072 + 0.008 * cos(ph * 2.0 + 0.4);
+        vec3 a3 = vec3(softEdge(aC + vec2( 0.04 * cos(ph + 0.9),  0.20 + 0.07 * sin(ph + 0.9)), ra3), -0.09 * sin(ph));
+
+        float dA = (length((p - a0) * zS) - ra0) / 1.08;
+        dA = smin(dA, (length((p - a1) * zS) - ra1) / 1.08, kA);
+        dA = smin(dA, (length((p - a2) * zS) - ra2) / 1.08, kA * 0.92);
+        dA = smin(dA, (length((p - a3) * zS) - ra3) / 1.08, kA * 0.62);
+
+        // Body B: Lower-right plush 3D cloud-organism (below Tutor 2, matching Cover's tactile volume!)
+        vec2 bC = vec2(0.45 + 0.05 * cos(ph + 0.8), -0.79 + 0.05 * sin(ph + 0.4));
+        float bSp = 1.0 + 0.24 * pow(0.5 - 0.5 * cos(ph + 1.1), 1.5);
+        float kB = 0.155;
+
+        float rb0 = 0.154 + 0.013 * cos(ph * 2.0);
+        vec3 b0 = vec3(softEdge(bC + vec2(-0.08 * cos(ph),  0.05 * sin(ph)) * bSp, rb0),  0.13 * cos(ph));
+        float rb1 = 0.142 + 0.012 * sin(ph + 0.7);
+        vec3 b1 = vec3(softEdge(bC + vec2( 0.10 * cos(ph - 0.5), -0.06 * cos(ph)) * bSp, rb1), -0.13 * sin(ph));
+        float rb2 = 0.120 + 0.011 * cos(ph * 2.0 + 1.5);
+        vec3 b2 = vec3(softEdge(bC + vec2( 0.02 * sin(ph * 2.0),  0.10 * cos(ph - 0.4)) * bSp, rb2), 0.11 * sin(ph * 2.0));
+        float rb3 = 0.074 + 0.008 * sin(ph * 2.0 + 2.0);
+        vec3 b3 = vec3(softEdge(bC + vec2(-0.27 + 0.06 * sin(ph),  0.08 + 0.06 * cos(ph)), rb3), -0.09 * cos(ph));
+
+        float dB = (length((p - b0) * zS) - rb0) / 1.08;
+        dB = smin(dB, (length((p - b1) * zS) - rb1) / 1.08, kB);
+        dB = smin(dB, (length((p - b2) * zS) - rb2) / 1.08, kB * 0.92);
+        dB = smin(dB, (length((p - b3) * zS) - rb3) / 1.08, kB * 0.62);
+
+        // Body C: Upper-right soft 3D double-lobe pearl balancing Tutor 1
+        vec2 cC = vec2(0.58 + 0.04 * sin(ph + 1.4), 0.54 + 0.05 * cos(ph + 1.0));
+        float kC = 0.125;
+        vec3 u0 = vec3(softEdge(cC + vec2(-0.04, -0.03), 0.118),  0.09 * sin(ph));
+        vec3 u1 = vec3(softEdge(cC + vec2( 0.08 * cos(ph + 0.5) + 0.05, 0.08 * sin(ph + 0.5) + 0.06), 0.098), -0.10 * cos(ph));
+        vec3 u2 = vec3(softEdge(cC + vec2(-0.08 + 0.04 * sin(ph), 0.18 + 0.04 * cos(ph)), 0.058), 0.08 * cos(ph));
+
+        float dC = (length((p - u0) * zS) - 0.118) / 1.08;
+        dC = smin(dC, (length((p - u1) * zS) - 0.098) / 1.08, kC);
+        dC = smin(dC, (length((p - u2) * zS) - 0.058) / 1.08, kC * 0.62);
+
+        return smin(smin(dA, dB, 0.06), dC, 0.06);
+      }
+
+      float mapWeekScene(vec3 p, float ph, int w) {
+        // Slides 04, 05, 06:
+        // 1) GIANT SCALED-UP 01-COVER 3D VOLUMETRIC METABALLS filling the bottom edge!
+        //    (Distinct bold 3D spherical domes with crisp smin k=0.145 & real z-depth parallax ±0.18
+        //     so they read as giant plump 3D metaballs, NOT a flat smoothed ridge!)
+        // 2) ONE charismatic 01/02/03-DNA plush 3D sphere + budding droplet gently kissing a plate edge!
+        vec3 zS = vec3(1.0, 1.0, 1.08);
+        float kGiant = 0.145;
+        float kFloat = 0.135;
+
+        float b0 = 0.025 * sin(ph + float(w) * 1.1);
+        float b1 = 0.028 * cos(ph - 0.8 + float(w) * 1.4);
+        float b2 = 0.024 * sin(ph + 1.5 - float(w));
+
+        float dBank = 10.0;
+        float dFloat = 10.0;
+
+        if (w == 0) {
+          // WEEK 1: Giant 3D spheres piled across the bottom edge (matching user's sketch!)
+          vec3 g0 = vec3(-0.84, -0.88 + b0, -0.14 + 0.06 * sin(ph));
+          vec3 g1 = vec3(-0.34 + 0.04 * cos(ph), -0.78 + b1,  0.18 + 0.07 * sin(ph));
+          vec3 g2 = vec3( 0.18 + 0.04 * sin(ph), -0.80 + b2, -0.12 + 0.07 * cos(ph));
+          vec3 g3 = vec3( 0.56 + 0.03 * cos(ph + 0.6), -0.56 + b1,  0.16 + 0.06 * sin(ph + 1.0)); // high round 3D sphere crest!
+          vec3 g4 = vec3( 0.86, -0.84 + b0, -0.10 + 0.05 * cos(ph));
+          vec3 g5 = vec3(-0.08, -1.04, 0.06);
+          vec3 g6 = vec3( 0.44, -1.04, 0.04);
+
+          dBank = (length((p - g0) * zS) - 0.36) / 1.08;
+          dBank = smin(dBank, (length((p - g1) * zS) - 0.42) / 1.08, kGiant);
+          dBank = smin(dBank, (length((p - g2) * zS) - 0.41) / 1.08, kGiant);
+          dBank = smin(dBank, (length((p - g3) * zS) - 0.22) / 1.08, 0.115);
+          dBank = smin(dBank, (length((p - g4) * zS) - 0.38) / 1.08, kGiant);
+          dBank = smin(dBank, (length((p - g5) * zS) - 0.38) / 1.08, 0.18);
+          dBank = smin(dBank, (length((p - g6) * zS) - 0.38) / 1.08, 0.18);
+
+          // 01/02/03-DNA Plush 3D Creature in the spacious left pocket kissing Plate C's left edge!
+          vec2 fC = vec2(-0.56 + 0.03 * cos(ph), -0.04 + 0.04 * sin(ph));
+          float fSp = 1.0 + 0.22 * pow(0.5 - 0.5 * cos(ph - 0.4), 1.5);
+          vec3 f0 = vec3(fC + vec2(-0.03 * cos(ph),  0.04 * sin(ph)) * fSp,  0.12 * sin(ph));
+          vec3 f1 = vec3(fC + vec2( 0.07 * sin(ph), -0.07 * cos(ph)) * fSp, -0.12 * cos(ph));
+          vec3 f2 = vec3(fC + vec2( 0.06 + 0.04 * cos(ph), 0.20 + 0.05 * sin(ph)), 0.10 * cos(ph));
+          dFloat = (length((p - f0) * zS) - 0.142) / 1.08;
+          dFloat = smin(dFloat, (length((p - f1) * zS) - 0.124) / 1.08, kFloat);
+          dFloat = smin(dFloat, (length((p - f2) * zS) - 0.066) / 1.08, 0.082);
+
+        } else if (w == 1) {
+          // WEEK 2: Flows from Week 1's right edge -> high left 3D sphere crest rising in the left pocket beside paseo-board!
+          vec3 g0 = vec3(-0.86, -0.84 + b0, -0.10 + 0.05 * cos(ph));
+          vec3 g1 = vec3(-0.60 + 0.03 * sin(ph + 0.5), -0.56 + b1,  0.16 + 0.06 * cos(ph));
+          vec3 g2 = vec3(-0.14 + 0.04 * cos(ph), -0.85 + b2, -0.12 + 0.07 * sin(ph));
+          vec3 g3 = vec3( 0.36 + 0.04 * sin(ph + 0.9), -0.84 + b1,  0.18 + 0.07 * cos(ph + 0.6));
+          vec3 g4 = vec3( 0.86, -0.86 + b0, -0.12 + 0.05 * sin(ph));
+          vec3 g5 = vec3(-0.42, -1.04, 0.05);
+          vec3 g6 = vec3( 0.12, -1.04, 0.06);
+
+          dBank = (length((p - g0) * zS) - 0.38) / 1.08;
+          dBank = smin(dBank, (length((p - g1) * zS) - 0.23) / 1.08, 0.115);
+          dBank = smin(dBank, (length((p - g2) * zS) - 0.41) / 1.08, kGiant);
+          dBank = smin(dBank, (length((p - g3) * zS) - 0.41) / 1.08, kGiant);
+          dBank = smin(dBank, (length((p - g4) * zS) - 0.37) / 1.08, kGiant);
+          dBank = smin(dBank, (length((p - g5) * zS) - 0.38) / 1.08, 0.18);
+          dBank = smin(dBank, (length((p - g6) * zS) - 0.38) / 1.08, 0.18);
+
+          // 01/02/03-DNA Plush 3D Creature floating in the spacious top-right pocket beside sietch!
+          vec2 fC = vec2(0.50 + 0.03 * sin(ph), 0.50 + 0.04 * cos(ph));
+          float fSp = 1.0 + 0.22 * pow(0.5 - 0.5 * cos(ph + 0.5), 1.5);
+          vec3 f0 = vec3(fC + vec2(-0.04 * cos(ph),  0.03 * sin(ph)) * fSp,  0.13 * cos(ph));
+          vec3 f1 = vec3(fC + vec2( 0.07 * sin(ph), -0.07 * cos(ph)) * fSp, -0.12 * sin(ph));
+          vec3 f2 = vec3(fC + vec2(-0.15 + 0.04 * sin(ph), 0.18 + 0.04 * cos(ph)), 0.10 * sin(ph));
+          dFloat = (length((p - f0) * zS) - 0.152) / 1.08;
+          dFloat = smin(dFloat, (length((p - f1) * zS) - 0.128) / 1.08, kFloat);
+          dFloat = smin(dFloat, (length((p - f2) * zS) - 0.068) / 1.08, 0.084);
+
+        } else {
+          // WEEK 3: Giant 3D spheres flowing from Week 2's right edge -> wide twin domes -> high right crest
+          vec3 g0 = vec3(-0.86, -0.86 + b0, -0.12 + 0.05 * sin(ph));
+          vec3 g1 = vec3(-0.34 + 0.04 * sin(ph + 0.4), -0.88 + b1,  0.17 + 0.07 * cos(ph));
+          vec3 g2 = vec3( 0.16 + 0.04 * cos(ph + 0.8), -0.90 + b2, -0.13 + 0.07 * sin(ph));
+          vec3 g3 = vec3( 0.56 + 0.03 * sin(ph + 1.2), -0.67 + b1,  0.16 + 0.06 * cos(ph + 0.7));
+          vec3 g4 = vec3( 0.86, -0.86 + b0, -0.12 + 0.05 * sin(ph));
+          vec3 g5 = vec3(-0.08, -1.04, 0.06);
+          vec3 g6 = vec3( 0.44, -1.04, 0.04);
+
+          dBank = (length((p - g0) * zS) - 0.37) / 1.08;
+          dBank = smin(dBank, (length((p - g1) * zS) - 0.42) / 1.08, kGiant);
+          dBank = smin(dBank, (length((p - g2) * zS) - 0.41) / 1.08, kGiant);
+          dBank = smin(dBank, (length((p - g3) * zS) - 0.22) / 1.08, 0.115);
+          dBank = smin(dBank, (length((p - g4) * zS) - 0.37) / 1.08, kGiant);
+          dBank = smin(dBank, (length((p - g5) * zS) - 0.38) / 1.08, 0.18);
+          dBank = smin(dBank, (length((p - g6) * zS) - 0.38) / 1.08, 0.18);
+
+          // 01/02/03-DNA Plush 3D Creature floating in the top-left pocket beside sietch!
+          vec2 fC = vec2(-0.48 + 0.03 * sin(ph + 0.7), 0.47 + 0.04 * cos(ph));
+          float fSp = 1.0 + 0.22 * pow(0.5 - 0.5 * cos(ph + 0.9), 1.5);
+          vec3 f0 = vec3(fC + vec2( 0.04 * cos(ph),  0.04 * sin(ph)) * fSp,  0.12 * sin(ph));
+          vec3 f1 = vec3(fC + vec2(-0.05 * sin(ph), -0.07 * cos(ph)) * fSp, -0.12 * cos(ph));
+          vec3 f2 = vec3(fC + vec2( 0.10 + 0.04 * cos(ph), 0.19 + 0.04 * sin(ph)), 0.10 * cos(ph));
+          dFloat = (length((p - f0) * zS) - 0.138) / 1.08;
+          dFloat = smin(dFloat, (length((p - f1) * zS) - 0.120) / 1.08, kFloat);
+          dFloat = smin(dFloat, (length((p - f2) * zS) - 0.064) / 1.08, 0.082);
+        }
+
+        return smin(dBank, dFloat, 0.08);
+      }
+
+      float mapScene(vec3 p, float ph) {
+        if (uScene == 0) return mapCover(p, ph);
+        if (uScene == 1) return mapOverviewOrbs(p, ph);
+        if (uScene == 2) return mapTutorsOrbs(p, ph);
+        return mapWeekScene(p, ph, uScene - 3);
+      }
+
+      vec3 calcNormal(vec3 p, float ph) {
+        float e = 0.0024;
+        vec2 k = vec2(1.0, -1.0);
+        return normalize(
+          k.xyy * mapScene(p + k.xyy * e, ph) +
+          k.yyx * mapScene(p + k.yyx * e, ph) +
+          k.yxy * mapScene(p + k.yxy * e, ph) +
+          k.xxx * mapScene(p + k.xxx * e, ph)
+        );
+      }
+
+      vec3 evalPalette(float u, float v, float fres, out vec3 haloTone) {
+        u = clamp(u, 0.0, 1.0);
+        v = clamp(v, 0.0, 1.0);
+        if (uPalette == 0) {
+          vec3 c0 = vec3(0.02, 0.28, 0.94);
+          vec3 c1 = vec3(0.14, 0.56, 1.00);
+          vec3 c2 = vec3(0.36, 0.90, 1.00);
+          vec3 c3 = vec3(0.76, 0.91, 1.00);
+          vec3 col = mix(c0, c1, smoothstep(0.06, 0.50, u));
+          col = mix(col, c2, smoothstep(0.35, 0.88, 1.0 - v * 0.72 + u * 0.22));
+          haloTone = vec3(0.32, 0.86, 1.00);
+          return mix(col, c3, pow(fres, 1.65) * 0.76);
+        }
+        if (uPalette == 1) {
+          vec3 c0 = vec3(0.07, 0.25, 0.86);
+          vec3 c1 = vec3(0.50, 0.78, 0.99);
+          vec3 c2 = vec3(0.38, 0.36, 0.80);
+          vec3 c3 = vec3(0.99, 0.34, 0.16);
+          vec3 c4 = vec3(1.00, 0.82, 0.14);
+          vec3 col = mix(c0, c1, smoothstep(0.08, 0.34, u));
+          col = mix(col, c2, smoothstep(0.32, 0.55, u));
+          col = mix(col, c3, smoothstep(0.50, 0.78, u));
+          col = mix(col, c4, smoothstep(0.74, 0.98, u));
+          haloTone = mix(vec3(0.45, 0.90, 1.0), vec3(1.0, 0.74, 0.26), smoothstep(0.35, 0.75, u));
+          return mix(col, haloTone, pow(fres, 2.0) * 0.56);
+        }
+        vec3 c0 = vec3(1.00, 0.81, 0.73);
+        vec3 c1 = vec3(1.00, 0.58, 0.90);
+        vec3 c2 = vec3(0.72, 0.44, 1.00);
+        vec3 c3 = vec3(0.66, 0.82, 1.00);
+        vec3 col = mix(c0, c1, smoothstep(0.08, 0.48, u));
+        col = mix(col, c2, smoothstep(0.40, 0.84, v * 0.6 + u * 0.4));
+        haloTone = vec3(0.84, 0.70, 1.00);
+        return mix(col, c3, pow(fres, 1.65) * 0.64);
+      }
+
+      float sampleBlurredType(vec2 uv, float radius) {
+        if (uv.x < 0.0 || uv.x > 1.0 || uv.y < 0.0 || uv.y > 1.0) return 0.0;
+        if (radius < 0.0004) return texture(uTypeTex, uv).a;
+        float acc = 0.0;
+        float wSum = 0.0;
+        float rot = ign(gl_FragCoord.xy) * TAU;
+        for (int i = 0; i < 24; i++) {
+          float fi = float(i);
+          float ang = fi * 2.3999632 + rot;
+          float r = sqrt((fi + 0.5) / 24.0) * radius;
+          vec2 off = vec2(cos(ang), sin(ang)) * r * vec2(1.25, 1.0);
+          float w = exp(-r * r / max(radius * radius * 0.42, 1e-6));
+          acc += texture(uTypeTex, clamp(uv + off, 0.0, 1.0)).a * w;
+          wSum += w;
+        }
+        return acc / wSum;
+      }
+
+      vec4 sampleBlurredCard(vec2 uv, float radius) {
+        if (uv.x < 0.0 || uv.x > 1.0 || uv.y < 0.0 || uv.y > 1.0) return vec4(0.0);
+        vec4 acc = vec4(0.0);
+        float wSum = 0.0;
+        float rot = ign(gl_FragCoord.xy) * TAU;
+        for (int i = 0; i < 12; i++) {
+          float fi = float(i);
+          float ang = fi * 2.3999632 + rot;
+          float r = sqrt((fi + 0.5) / 12.0) * radius;
+          vec2 off = vec2(cos(ang), sin(ang)) * r * vec2(1.25, 1.0);
+          float w = exp(-r * r / max(radius * radius * 0.45, 1e-6));
+          acc += texture(uTypeTex, clamp(uv + off, 0.0, 1.0)) * w;
+          wSum += w;
+        }
+        return acc / wSum;
+      }
+
+      void main() {
+        float ph = (uTime / 12.0) * TAU;
+        vec2 uv = vUv;
+        float aspect = uRes.x / uRes.y;
+        vec2 pScreen = (uv - 0.5) * vec2(aspect * 2.0, 2.0);
+
+        // Tuning constants:
+        float uDisp = 0.66;
+        float uBlur = 0.59;
+        float uGlow = 0.24;
+
+        vec3 bgWhite = vec3(1.0, 1.0, 1.0);
+        vec2 typeUv = vec2(uv.x, 1.0 - uv.y);
+
+        // Soft volumetric shadow projected below the metaball
+        float dShadow = mapScene(vec3(pScreen - vec2(0.02, -0.14), 0.0), ph);
+        vec3 tmpH;
+        vec3 shadowHue = evalPalette(pScreen.x * 0.5 + 0.5, 0.5, 0.15, tmpH);
+        float shadowAlpha = exp(-max(dShadow + 0.06, 0.0) * 9.0) * 0.30;
+        vec3 shadowCol = mix(bgWhite, shadowHue, 0.80);
+
+        vec3 ro = vec3(pScreen * 0.94, 2.4);
+        vec3 rd = normalize(vec3(pScreen * 0.06, -1.0));
+
+        float t = 0.0;
+        float minD = 1e5;
+        bool hit = false;
+        vec3 hitPos = vec3(0.0);
+
+        for (int i = 0; i < 48; i++) {
+          vec3 pos = ro + rd * t;
+          float d = mapScene(pos, ph);
+          minD = min(minD, d);
+          if (d < 0.0018) {
+            hit = true;
+            hitPos = pos;
+            break;
+          }
+          t += d;
+          if (t > 4.6) break;
+        }
+
+        float g1 = hash12(gl_FragCoord.xy + vec2(13.7, 7.1));
+        float g2 = hash12(gl_FragCoord.xy * 1.17 - vec2(5.3, 19.7));
+        float grain = (g1 + g2) * 0.5 - 0.5;
+        float grainAmp = mix(0.032, 0.105, uBlur) * 0.90;
+
+        float edgeAlpha = 0.36 + 0.20 * uGlow;
+        vec3 outRgb = vec3(0.0);
+        float outA = 0.0;
+
+        if (hit) {
+          vec3 N = calcNormal(hitPos, ph);
+          float ndv = clamp(dot(N, -rd), 0.0, 1.0);
+          float fres = 1.0 - ndv;
+
+          float innerD = -mapScene(hitPos + rd * 0.16, ph);
+          float thickness = clamp(innerD * 3.0 + ndv * 0.45, 0.0, 1.0);
+
+          float gu = clamp(hitPos.x * 0.52 + 0.5 + N.x * 0.24 + 0.06 * sin(ph), 0.0, 1.0);
+          float gvShift = (uScene >= 3) ? smoothstep(-0.20, -0.62, hitPos.y) * 0.24 : 0.0;
+          float gv = clamp(hitPos.y * 0.48 + 0.5 + gvShift + N.y * 0.26 + 0.05 * cos(ph), 0.0, 1.0);
+          vec3 haloTone;
+          vec3 baseHue = evalPalette(gu, gv, fres, haloTone);
+
+          vec3 L1 = normalize(vec3(-0.5, 0.78, 0.88));
+          float wrap = clamp((dot(N, L1) + 0.65) / 1.65, 0.0, 1.0);
+          vec3 bodyCol = baseHue * mix(0.84, 1.08, wrap);
+
+          // Exact winning WHITE GLOW / 3D frosted silicone formula from v4 (identical material across 01–06!)
+          vec3 richBody = mix(bodyCol, bodyCol * bodyCol * 0.55 + bodyCol * 0.48, 0.42);
+          vec3 refracted = richBody;
+
+          if (uScene < 3) {
+            float refrAmt = (0.020 + 0.032 * thickness) * uDisp * (uScene > 0 ? 0.68 : 1.0);
+            float dispSpread = 0.24 * uDisp;
+            vec2 uvR = typeUv - N.xy * refrAmt * (1.0 - dispSpread);
+            vec2 uvG = typeUv - N.xy * refrAmt;
+            vec2 uvB = typeUv - N.xy * refrAmt * (1.0 + dispSpread);
+
+            float blurR = mix(0.0035, 0.019, thickness * uBlur) * (uScene > 0 ? 0.45 : 1.0);
+            float tR = sampleBlurredType(uvR, blurR);
+            float tG = sampleBlurredType(uvG, blurR);
+            float tB = sampleBlurredType(uvB, blurR);
+            vec3 blurredMask = vec3(tR, tG, tB);
+
+            float wideGlow = sampleBlurredType(uvG, blurR * 2.5 + 0.014 * uGlow);
+            float insideVis = smoothstep(0.06, 0.46, ndv);
+
+            refracted = richBody + haloTone * wideGlow * (0.52 * uGlow * insideVis);
+            vec3 whiteBloom = mix(vec3(0.92, 0.98, 1.0), vec3(1.0), clamp(uGlow, 0.0, 1.0));
+            refracted = mix(refracted, whiteBloom, blurredMask * (0.95 * insideVis));
+            refracted += haloTone * (wideGlow * (1.0 - tG)) * (0.35 * uGlow * insideVis);
+          } else {
+            // Slides 04–06: 100% identical 01-cover 3D frosted silicone material!
+            // Subtle optical refraction of real images/plates buried underneath (never washing out the 3D volume!)
+            float refrAmt = (0.018 + 0.028 * thickness) * uDisp * 0.72;
+            vec2 uvCard = typeUv - N.xy * refrAmt;
+            float blurR = mix(0.005, 0.018, thickness * uBlur);
+            vec4 cardSamp = sampleBlurredCard(uvCard, blurR);
+
+            float insideVis = smoothstep(0.10, 0.50, ndv);
+            float bandCore = smoothstep(-0.46, -0.68, hitPos.y);
+            // Soft luminous glow where bright parts of the image sit under the frosted 3D silicone
+            float luma = dot(cardSamp.rgb, vec3(0.299, 0.587, 0.114));
+            vec3 opticalTint = mix(richBody * (0.76 + 0.36 * luma), richBody + cardSamp.rgb * 0.34, 0.45);
+            refracted = mix(richBody, opticalTint, cardSamp.a * insideVis * 0.44 * (1.0 - bandCore * 0.85));
+          }
+
+          float sheen = pow(clamp(dot(N, normalize(vec3(-0.34, 0.72, 0.76))), 0.0, 1.0), 10.0);
+          refracted = mix(refracted, vec3(1.0), sheen * 0.44);
+
+          vec3 rimTarget = mix(bgWhite, mix(baseHue, haloTone, 0.4 * uGlow), 0.24 + 0.14 * uGlow);
+          refracted = mix(refracted, rimTarget, pow(fres, 1.75) * 0.70);
+          refracted += vec3(grain * grainAmp);
+
+          // Smooth C0 continuity with outer halo at ndv=0, full opaque body inside
+          float volAlpha = mix(edgeAlpha, 1.0, smoothstep(0.0, 0.34, ndv));
+          outA = volAlpha + shadowAlpha * (1.0 - volAlpha);
+          outRgb = (refracted * volAlpha + shadowCol * shadowAlpha * (1.0 - volAlpha)) / max(outA, 1e-4);
+        } else {
+          float halo = exp(-max(minD, 0.0) * mix(24.0, 9.5, clamp(uBlur * 0.65 + uGlow * 0.35, 0.0, 1.0)));
+          vec3 mistHalo;
+          vec3 mistHue = evalPalette(pScreen.x * 0.5 + 0.5, pScreen.y * 0.45 + 0.5, 0.65, mistHalo);
+          vec3 mistCol = mix(bgWhite, mix(mistHue, mistHalo, 0.35), 0.38 + 0.16 * uGlow);
+          float haloAlpha = halo * edgeAlpha;
+
+          outA = haloAlpha + shadowAlpha * (1.0 - haloAlpha);
+          if (outA > 0.002) {
+            outRgb = (mistCol * haloAlpha + shadowCol * shadowAlpha * (1.0 - haloAlpha)) / outA;
+            outRgb += vec3(grain * grainAmp * 0.65);
+          } else {
+            outA = 0.0;
+          }
+        }
+
+        fragColor = vec4(clamp(outRgb, 0.0, 1.0), clamp(outA, 0.0, 1.0));
+      }
+    `;
+
+    function createSyncedAirbrushInstance(artboardEl, canvasEl, sceneId, syncMode = "text") {
+      if (!artboardEl || !canvasEl) return null;
+      const syncDom = syncMode !== "none";
+      const gl = canvasEl.getContext("webgl2", {
+        antialias: false,
+        alpha: true,
+        premultipliedAlpha: false,
+        preserveDrawingBuffer: true,
+      });
+      if (!gl) return null;
+
+      function compile(type, src) {
+        const sh = gl.createShader(type);
+        gl.shaderSource(sh, src);
+        gl.compileShader(sh);
+        if (!gl.getShaderParameter(sh, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(sh));
+        return sh;
+      }
+
+      const prog = gl.createProgram();
+      gl.attachShader(prog, compile(gl.VERTEX_SHADER, VS));
+      gl.attachShader(prog, compile(gl.FRAGMENT_SHADER, FS));
+      gl.linkProgram(prog);
+      gl.useProgram(prog);
+
+      const quad = gl.createBuffer();
+      gl.bindBuffer(gl.ARRAY_BUFFER, quad);
+      gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1, 1,-1, -1,1, 1,1]), gl.STATIC_DRAW);
+      const aPos = gl.getAttribLocation(prog, "aPos");
+      gl.enableVertexAttribArray(aPos);
+      gl.vertexAttribPointer(aPos, 2, gl.FLOAT, false, 0, 0);
+
+      const tex = gl.createTexture();
+      gl.activeTexture(gl.TEXTURE0);
+      gl.bindTexture(gl.TEXTURE_2D, tex);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+
+      const U = {
+        res: gl.getUniformLocation(prog, "uRes"),
+        time: gl.getUniformLocation(prog, "uTime"),
+        palette: gl.getUniformLocation(prog, "uPalette"),
+        scene: gl.getUniformLocation(prog, "uScene"),
+        tex: gl.getUniformLocation(prog, "uTypeTex"),
+      };
+      gl.uniform1i(U.tex, 0);
+      gl.uniform1i(U.scene, sceneId);
+
+      let lastSig = "";
+      let dirty = true;
+      let offscreen = null;
+
+      function syncDomTexture(force = false) {
+        if (!syncDom) return;
+        if (!offscreen) {
+          offscreen = document.createElement("canvas");
+          offscreen.width = ART_W;
+          offscreen.height = ART_H;
+        }
+        const sig = syncMode === "cards"
+          ? rasterizeWeekCards(artboardEl, offscreen)
+          : rasterizeArtboardDomText(artboardEl, offscreen);
+        if (force || sig !== lastSig) {
+          lastSig = sig;
+          gl.activeTexture(gl.TEXTURE0);
+          gl.bindTexture(gl.TEXTURE_2D, tex);
+          try {
+            gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, offscreen);
+          } catch {}
+        }
+        dirty = false;
+      }
+
+      if (syncDom) {
+        // Watch DOM edits inside this artboard AND external <style id="paseo-board-overrides"> changes
+        const markDirty = () => { dirty = true; };
+        const artObs = new MutationObserver(markDirty);
+        artObs.observe(artboardEl, {
+          subtree: true,
+          childList: true,
+          characterData: true,
+          attributes: true,
+        });
+
+        const headObs = new MutationObserver(markDirty);
+        headObs.observe(document.head, {
+          subtree: true,
+          childList: true,
+          characterData: true,
+          attributes: true,
+        });
+
+        if (typeof ResizeObserver !== "undefined") {
+          const ro = new ResizeObserver(markDirty);
+          ro.observe(artboardEl);
+        }
+        for (const img of artboardEl.querySelectorAll("img")) {
+          if (!img.complete) img.addEventListener("load", markDirty, { once: true });
+        }
+        syncDomTexture(true);
+      } else {
+        // 1x1 transparent dummy texture for backdrop scenes (04-06)
+        gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, 1, 1, 0, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array([0,0,0,0]));
+        dirty = false;
+      }
+
+      let lastPoll = performance.now();
+
+      function draw(t, palette, now) {
+        if (syncDom && (dirty || now - lastPoll > 350)) {
+          syncDomTexture(false);
+          lastPoll = now;
+        }
+        gl.viewport(0, 0, canvasEl.width, canvasEl.height);
+        gl.clearColor(0, 0, 0, 0);
+        gl.clear(gl.COLOR_BUFFER_BIT);
+        gl.uniform2f(U.res, canvasEl.width, canvasEl.height);
+        gl.uniform1f(U.time, t);
+        gl.uniform1i(U.palette, palette);
+        gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+      }
+
+      return { draw, syncDomTexture };
+    }
+
+    const instances = [
+      { gl: createSyncedAirbrushInstance(document.querySelector('section[data-artboard="01-cover"]'),    document.getElementById("gl-cover"),  0, "text"),  offset: 0.0 },
+      { gl: createSyncedAirbrushInstance(document.querySelector('section[data-artboard="02-overview"]'), document.getElementById("gl-info"),   1, "text"),  offset: 2.3 },
+      { gl: createSyncedAirbrushInstance(document.querySelector('section[data-artboard="03-tutors"]'),   document.getElementById("gl-tutors"), 2, "text"),  offset: 4.9 },
+      { gl: createSyncedAirbrushInstance(document.querySelector('section[data-artboard="04-week1"]'),    document.getElementById("gl-week1"),  3, "cards"), offset: 1.4 },
+      { gl: createSyncedAirbrushInstance(document.querySelector('section[data-artboard="05-week2"]'),    document.getElementById("gl-week2"),  4, "cards"), offset: 6.2 },
+      { gl: createSyncedAirbrushInstance(document.querySelector('section[data-artboard="06-week3"]'),    document.getElementById("gl-week3"),  5, "cards"), offset: 9.1 },
+    ];
+
+    // Expose manual sync hook for debugging/tools
+    window.__SYNC_DOM_GL__ = () => {
+      for (const item of instances) item.gl?.syncDomTexture(true);
+    };
+
+    let prev = performance.now();
+    window.__READY__ = true;
+    function tick(now) {
+      const dt = Math.min(0.05, (now - prev) / 1000);
+      prev = now;
+      if (!state.paused) state.t = (state.t + dt) % 12.0;
+      for (const item of instances) {
+        if (item.gl) item.gl.draw((state.t + item.offset) % 12.0, state.palette, now);
+      }
+      requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+  })();
+  </script>
+</body>
+</html>

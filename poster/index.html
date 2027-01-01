@@ -1,0 +1,872 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>디자이너를 위한 *새로운* 도구 — Poster v4 (v3 Airbrush Restored)</title>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=swap" />
+  <style>
+    :root {
+      --bg: #e7e7e3;
+      --panel: #f6f6f3;
+      --ink: #121215;
+      --muted: #6c6c68;
+      --line: #d6d6d1;
+      --accent: #1858ff;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 100%;
+      height: 100%;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "Pretendard", -apple-system, BlinkMacSystemFont, sans-serif;
+      overflow: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+    .app {
+      display: grid;
+      grid-template-columns: 1fr 290px;
+      width: 100%;
+      height: 100%;
+    }
+    body.hide-ui .app { grid-template-columns: 1fr; }
+    body.hide-ui .sidebar { display: none; }
+
+    .stage-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      background: radial-gradient(circle at 50% 45%, #efefea 0%, #dcdcd6 100%);
+      overflow: hidden;
+    }
+    .poster-frame {
+      position: relative;
+      aspect-ratio: 4 / 5;
+      height: min(calc(100vh - 48px), calc((100vw - 338px) * 1.25));
+      max-height: 100%;
+      background: #faf9f6;
+      box-shadow: 0 28px 72px rgba(0, 0, 0, 0.14), 0 1px 4px rgba(0, 0, 0, 0.08);
+      overflow: hidden;
+    }
+    body.hide-ui .poster-frame {
+      height: min(calc(100vh - 32px), calc((100vw - 32px) * 1.25));
+    }
+    #gl { width: 100%; height: 100%; display: block; }
+
+    .sidebar {
+      background: var(--panel);
+      border-left: 1px solid var(--line);
+      padding: 18px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 13px;
+      overflow-y: auto;
+      font-size: 12px;
+    }
+    .sb-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--line);
+    }
+    .sb-title { font-weight: 800; font-size: 13px; letter-spacing: -0.01em; }
+    .sb-badge {
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 9.5px;
+      color: var(--accent);
+      font-weight: 600;
+    }
+    .group { display: flex; flex-direction: column; gap: 6px; }
+    .label-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 10.5px;
+      color: var(--muted);
+      font-family: "IBM Plex Mono", monospace;
+      text-transform: uppercase;
+    }
+    .label-row strong { color: var(--ink); font-weight: 600; }
+
+    .seg {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3px;
+      background: #e4e4df;
+      padding: 3px;
+    }
+    .seg button {
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      padding: 6px 5px;
+      font-size: 10px;
+      font-family: "IBM Plex Mono", monospace;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+    }
+    .seg button.active {
+      background: #ffffff;
+      color: var(--ink);
+      box-shadow: 0 1px 2px rgba(0,0,0,0.08);
+    }
+    .swatch {
+      width: 9px; height: 9px; border-radius: 50%; display: inline-block; flex: none;
+    }
+    input[type="range"] { width: 100%; accent-color: var(--ink); cursor: pointer; }
+    .btn-row { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+    button.btn {
+      border: 1px solid var(--ink);
+      background: #ffffff;
+      color: var(--ink);
+      padding: 8px 10px;
+      font-size: 10.5px;
+      font-family: "IBM Plex Mono", monospace;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    button.btn:hover { background: var(--ink); color: #ffffff; }
+    button.btn.primary { background: var(--ink); color: #ffffff; }
+    button.btn.primary:hover { background: #2c2c34; }
+
+    .hint {
+      margin-top: auto;
+      padding-top: 10px;
+      border-top: 1px solid var(--line);
+      font-size: 11px;
+      line-height: 1.5;
+      color: var(--muted);
+    }
+    .hint kbd {
+      font-family: "IBM Plex Mono", monospace;
+      background: #e4e4df;
+      color: var(--ink);
+      padding: 1px 4px;
+      font-size: 10px;
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <main class="stage-wrap">
+      <div class="poster-frame" id="poster-frame">
+        <canvas id="gl"></canvas>
+      </div>
+    </main>
+
+    <aside class="sidebar">
+      <div class="sb-head">
+        <span class="sb-title">AIRBRUSH LOOP v4</span>
+        <span class="sb-badge">v3 TEXTURE BASE</span>
+      </div>
+
+      <div class="group">
+        <div class="label-row"><span>Timeline (12s Loop)</span><strong id="val-time">0.00s</strong></div>
+        <input type="range" id="rng-time" min="0" max="12" step="0.01" value="0" />
+        <div class="btn-row">
+          <button class="btn" id="btn-play">PAUSE</button>
+          <button class="btn" id="btn-plus">+ MARK: ON</button>
+        </div>
+      </div>
+
+      <div class="group">
+        <div class="label-row"><span>Overlap Text Mode</span></div>
+        <div class="seg" id="seg-textmode">
+          <button data-val="glow" class="active">WHITE GLOW</button>
+          <button data-val="ink">v3 DARK INK</button>
+        </div>
+      </div>
+
+      <div class="group">
+        <div class="label-row"><span>Ground</span></div>
+        <div class="seg" id="seg-ground">
+          <button data-val="white" class="active">PAPER WHITE</button>
+          <button data-val="dark">CHARCOAL</button>
+        </div>
+      </div>
+
+      <div class="group">
+        <div class="label-row"><span>Optical Palette</span></div>
+        <div class="seg" id="seg-palette">
+          <button data-val="0" class="active"><span class="swatch" style="background:linear-gradient(135deg,#0044ff,#6cf2ff)"></span>FROST</button>
+          <button data-val="1"><span class="swatch" style="background:linear-gradient(135deg,#1852ff,#ff5028)"></span>THERMAL</button>
+          <button data-val="2"><span class="swatch" style="background:linear-gradient(135deg,#ff9fe8,#9a8cff)"></span>LILAC</button>
+          <button data-val="3"><span class="swatch" style="background:linear-gradient(135deg,#ff2a18,#36d18a,#2c4bff)"></span>SPECTRAL</button>
+        </div>
+      </div>
+
+      <div class="group">
+        <div class="label-row"><span>Volume Scale</span><strong id="val-scale">0.94×</strong></div>
+        <input type="range" id="rng-scale" min="0.55" max="1.35" step="0.02" value="0.94" />
+      </div>
+
+      <div class="group">
+        <div class="label-row"><span>Smooth Blend (smin)</span><strong id="val-blend">0.60</strong></div>
+        <input type="range" id="rng-blend" min="0.15" max="1.0" step="0.02" value="0.60" />
+      </div>
+
+      <div class="group">
+        <div class="label-row"><span>Refraction &amp; Dispersion</span><strong id="val-disp">0.65</strong></div>
+        <input type="range" id="rng-disp" min="0.0" max="1.2" step="0.02" value="0.65" />
+      </div>
+
+      <div class="group">
+        <div class="label-row"><span>Airbrush Blur &amp; Grain</span><strong id="val-blur">0.62</strong></div>
+        <input type="range" id="rng-blur" min="0.15" max="1.0" step="0.02" value="0.62" />
+      </div>
+
+      <div class="group">
+        <div class="label-row"><span>Glow Radiance</span><strong id="val-glow">0.65</strong></div>
+        <input type="range" id="rng-glow" min="0.0" max="1.2" step="0.02" value="0.65" />
+      </div>
+
+      <div class="group">
+        <div class="label-row"><span>Export (1080×1350)</span></div>
+        <div class="btn-row">
+          <button class="btn" id="btn-png">PNG 4:5</button>
+          <button class="btn primary" id="btn-rec">REC 12s</button>
+        </div>
+      </div>
+
+      <div class="hint">
+        v3의 에어브러시 블러·그레인·서리유리 질감을 그대로 살리고,<br />
+        <strong>WHITE GLOW ↔ v3 DARK INK</strong>를 바로 비교할 수 있습니다.<br />
+        <kbd>Space</kbd> 재생/일시정지 · <kbd>H</kbd> 패널 숨김
+      </div>
+    </aside>
+  </div>
+
+  <script type="module">
+    const params = new URLSearchParams(location.search);
+    const LOOP = 12.0;
+
+    const state = {
+      textMode: params.get("textmode") || "glow", // glow | ink
+      ground: params.get("ground") || "white",
+      palette: parseInt(params.get("palette") || "0", 10) || 0,
+      scale: parseFloat(params.get("scale") || "0.94") || 0.94,
+      blend: parseFloat(params.get("blend") || "0.60") || 0.60,
+      disp: parseFloat(params.get("disp") || "0.65") || 0.65,
+      blur: parseFloat(params.get("blur") || "0.62") || 0.62,
+      glow: parseFloat(params.get("glow") || "0.65") || 0.65,
+      showPlus: params.get("plus") !== "0",
+      playing: params.get("paused") !== "1",
+      t: parseFloat(params.get("t") || "0") || 0,
+    };
+
+    if (params.get("clean") === "1") document.body.classList.add("hide-ui");
+
+    await document.fonts.ready;
+
+    // ============================================================
+    // 1. Minimal Clean Typography Texture (Title + optional bottom '+')
+    // ============================================================
+    const typeCanvas = document.createElement("canvas");
+    typeCanvas.width = 1080;
+    typeCanvas.height = 1350;
+    const tctx = typeCanvas.getContext("2d");
+
+    function renderTypography() {
+      const W = 1080, H = 1350;
+      tctx.clearRect(0, 0, W, H);
+      tctx.fillStyle = "#ffffff";
+      tctx.strokeStyle = "#ffffff";
+      tctx.textAlign = "center";
+      tctx.textBaseline = "middle";
+
+      tctx.font = '800 140px "Pretendard", sans-serif';
+      tctx.fillText("디자이너를", 540, 355);
+      tctx.font = '800 152px "Pretendard", sans-serif';
+      tctx.fillText("위한", 540, 525);
+      tctx.font = '900 182px "Pretendard", sans-serif';
+      tctx.fillText("*새로운*", 540, 718);
+      tctx.font = '900 242px "Pretendard", sans-serif';
+      tctx.fillText("도구", 540, 955);
+
+      if (state.showPlus) {
+        tctx.lineWidth = 3.5;
+        tctx.beginPath();
+        tctx.moveTo(520, 1188); tctx.lineTo(560, 1188);
+        tctx.moveTo(540, 1168); tctx.lineTo(540, 1208);
+        tctx.stroke();
+      }
+    }
+    renderTypography();
+
+    // ============================================================
+    // 2. WebGL2 Shader — 100% RESTORED v3 Airbrush & Optical Gaussian Blur Material
+    //    + Deterministic zero-jitter 7-lobe 12s loop strictly inside frame
+    //    + Toggleable WHITE GLOW (optical Gaussian white bloom!) vs v3 DARK INK
+    // ============================================================
+    const canvas = document.getElementById("gl");
+    const gl = canvas.getContext("webgl2", {
+      antialias: false,
+      alpha: false,
+      preserveDrawingBuffer: true,
+    });
+    if (!gl) throw new Error("WebGL2 required");
+
+    const VS = `#version 300 es
+      in vec2 aPos;
+      out vec2 vUv;
+      void main() {
+        vUv = aPos * 0.5 + 0.5;
+        gl_Position = vec4(aPos, 0.0, 1.0);
+      }
+    `;
+
+    const FS = `#version 300 es
+      precision highp float;
+      in vec2 vUv;
+      out vec4 fragColor;
+
+      const float TAU = 6.28318530718;
+
+      uniform vec2 uRes;
+      uniform float uTime;
+      uniform int uPalette;
+      uniform float uDark;
+      uniform float uWhiteGlow; // 1.0 = WHITE GLOW, 0.0 = v3 DARK INK
+      uniform float uScale;
+      uniform float uBlend;
+      uniform float uDisp;
+      uniform float uBlur;
+      uniform float uGlow;
+      uniform sampler2D uTypeTex;
+
+      // Static hash + Interleaved Gradient Noise (keeps v3's lush airbrush grain & blur with ZERO jitter!)
+      float hash12(vec2 p) {
+        vec3 p3 = fract(vec3(p.xyx) * 0.1031);
+        p3 += dot(p3, p3.yzx + 33.33);
+        return fract((p3.x + p3.y) * p3.z);
+      }
+
+      float ign(vec2 fragCoord) {
+        return fract(52.9829189 * fract(dot(fragCoord, vec2(0.06711056, 0.00583715))));
+      }
+
+      float smin(float a, float b, float k) {
+        float h = clamp(0.5 + 0.5 * (b - a) / max(k, 0.0001), 0.0, 1.0);
+        return mix(b, a, h) - k * h * (1.0 - h);
+      }
+
+      // Strictly keep every lobe + halo cleanly inside the 4:5 poster margins
+      vec2 safeClamp(vec2 p, float rad) {
+        vec2 lim = vec2(0.75, 0.93) - vec2(rad + 0.09);
+        return lim * tanh(p / max(lim, vec2(0.05)));
+      }
+
+      // 7 sculpted lobes (v3's exact smooth-min silicone feel, scaled down from 16 -> 7 so text breathes!)
+      // Deep enough Z motion (±0.18) for organic 3D depth without shrinking or distorting scale.
+      float mapFluid(vec3 p, float ph) {
+        float sc = uScale;
+        float k = mix(0.12, 0.34, uBlend) * sc;
+
+        vec2 drift = vec2(
+          sin(ph) * 0.22 + sin(ph * 2.0) * 0.06,
+          cos(ph) * 0.25 - 0.02
+        );
+        float spread = 1.0 + 0.34 * pow(0.5 - 0.5 * cos(ph - 0.9), 1.6);
+
+        float r0 = (0.210 + 0.022 * sin(ph * 2.0)) * sc;
+        vec2 xy0 = safeClamp(drift + vec2(-0.20 * cos(ph) - 0.08, 0.22 * sin(ph) + 0.14) * spread, r0);
+        vec3 c0 = vec3(xy0, 0.14 * sin(ph));
+
+        float r1 = (0.200 + 0.020 * cos(ph * 2.0 + 1.1)) * sc;
+        vec2 xy1 = safeClamp(drift + vec2(0.24 * cos(ph - 0.6) + 0.07, 0.12 * sin(ph * 2.0) + 0.04) * spread, r1);
+        vec3 c1 = vec3(xy1, -0.15 * cos(ph));
+
+        float r2 = (0.190 + 0.018 * sin(ph + 2.2)) * sc;
+        vec2 xy2 = safeClamp(drift + vec2(-0.08 * sin(ph * 2.0) - 0.04, -0.25 * cos(ph - 0.4) - 0.08) * spread, r2);
+        vec3 c2 = vec3(xy2, 0.13 * cos(ph * 2.0));
+
+        float r3 = (0.160 - 0.036 * (spread - 1.0) * 2.3) * sc;
+        vec2 xy3 = safeClamp(drift + vec2(0.14 * sin(ph + 1.5), -0.14 * sin(ph * 2.0 + 0.8)) * spread, r3);
+        vec3 c3 = vec3(xy3, -0.11 * sin(ph * 2.0));
+
+        float r4 = (0.152 + 0.016 * cos(ph - 1.0)) * sc;
+        vec2 xy4 = safeClamp(drift + vec2(-0.26 * sin(ph + 0.4), -0.18 * cos(ph + 1.2)) * spread, r4);
+        vec3 c4 = vec3(xy4, 0.16 * sin(ph + 1.0));
+
+        // 2 crisp satellite droplets that detach and smoothly re-merge
+        float r5 = (0.108 + 0.012 * sin(ph * 2.0 + 0.5)) * sc;
+        vec2 xy5 = safeClamp(
+          vec2(0.36 * cos(ph + 0.8) + 0.08 * sin(ph * 2.0), 0.44 * sin(ph + 0.8) + 0.05),
+          r5
+        );
+        vec3 c5 = vec3(xy5, 0.12 * cos(ph));
+
+        float r6 = (0.095 + 0.012 * cos(ph * 2.0 + 1.8)) * sc;
+        vec2 xy6 = safeClamp(
+          vec2(-0.34 * sin(ph - 0.5) - 0.05, -0.44 * cos(ph - 0.5) - 0.04),
+          r6
+        );
+        vec3 c6 = vec3(xy6, -0.12 * sin(ph));
+
+        // Exact v3 plush liquid droplet profile!
+        vec3 zS = vec3(1.0, 1.0, 1.08);
+        float d = (length((p - c0) * zS) - r0) / 1.08;
+        d = smin(d, (length((p - c1) * zS) - r1) / 1.08, k);
+        d = smin(d, (length((p - c2) * zS) - r2) / 1.08, k);
+        d = smin(d, (length((p - c3) * zS) - r3) / 1.08, k * 0.92);
+        d = smin(d, (length((p - c4) * zS) - r4) / 1.08, k * 0.92);
+        d = smin(d, (length((p - c5) * zS) - r5) / 1.08, k * 0.62);
+        d = smin(d, (length((p - c6) * zS) - r6) / 1.08, k * 0.62);
+        return d;
+      }
+
+      vec3 calcNormal(vec3 p, float ph) {
+        float e = 0.0024;
+        vec2 k = vec2(1.0, -1.0);
+        return normalize(
+          k.xyy * mapFluid(p + k.xyy * e, ph) +
+          k.yyx * mapFluid(p + k.yyx * e, ph) +
+          k.yxy * mapFluid(p + k.yxy * e, ph) +
+          k.xxx * mapFluid(p + k.xxx * e, ph)
+        );
+      }
+
+      // Exact v3 curated optical airbrush palettes!
+      vec3 evalPalette(float u, float v, float fres, out vec3 haloTone) {
+        u = clamp(u, 0.0, 1.0);
+        v = clamp(v, 0.0, 1.0);
+        if (uPalette == 0) {
+          // FROST BLUE (v3 exact: Deep Royal -> Electric Azure -> Luminous Aqua -> Milky Ice)
+          vec3 c0 = vec3(0.02, 0.28, 0.94);
+          vec3 c1 = vec3(0.14, 0.56, 1.00);
+          vec3 c2 = vec3(0.36, 0.90, 1.00);
+          vec3 c3 = vec3(0.76, 0.91, 1.00);
+          vec3 col = mix(c0, c1, smoothstep(0.06, 0.50, u));
+          col = mix(col, c2, smoothstep(0.35, 0.88, 1.0 - v * 0.72 + u * 0.22));
+          haloTone = vec3(0.32, 0.86, 1.00);
+          return mix(col, c3, pow(fres, 1.65) * (uDark > 0.5 ? 0.45 : 0.76));
+        }
+        if (uPalette == 1) {
+          // THERMAL (v3 exact: Cobalt -> Ice Sky -> Periwinkle -> Coral -> Sun Yellow)
+          vec3 c0 = vec3(0.07, 0.25, 0.86);
+          vec3 c1 = vec3(0.50, 0.78, 0.99);
+          vec3 c2 = vec3(0.38, 0.36, 0.80);
+          vec3 c3 = vec3(0.99, 0.34, 0.16);
+          vec3 c4 = vec3(1.00, 0.82, 0.14);
+          vec3 col = mix(c0, c1, smoothstep(0.08, 0.34, u));
+          col = mix(col, c2, smoothstep(0.32, 0.55, u));
+          col = mix(col, c3, smoothstep(0.50, 0.78, u));
+          col = mix(col, c4, smoothstep(0.74, 0.98, u));
+          haloTone = mix(vec3(0.45, 0.90, 1.0), vec3(1.0, 0.74, 0.26), smoothstep(0.35, 0.75, u));
+          return mix(col, haloTone, pow(fres, 2.0) * 0.56);
+        }
+        if (uPalette == 2) {
+          // LILAC PEACH (v3 exact: Apricot -> Rose Pink -> Electric Lilac -> Ice Periwinkle)
+          vec3 c0 = vec3(1.00, 0.81, 0.73);
+          vec3 c1 = vec3(1.00, 0.58, 0.90);
+          vec3 c2 = vec3(0.72, 0.44, 1.00);
+          vec3 c3 = vec3(0.66, 0.82, 1.00);
+          vec3 col = mix(c0, c1, smoothstep(0.08, 0.48, u));
+          col = mix(col, c2, smoothstep(0.40, 0.84, v * 0.6 + u * 0.4));
+          haloTone = vec3(0.84, 0.70, 1.00);
+          return mix(col, c3, pow(fres, 1.65) * 0.64);
+        }
+        // SPECTRAL AURA (v3 exact)
+        vec3 s0 = vec3(0.98, 0.22, 0.12);
+        vec3 s1 = vec3(0.26, 0.79, 0.54);
+        vec3 s2 = vec3(0.92, 0.10, 0.50);
+        vec3 s3 = vec3(0.16, 0.30, 0.92);
+        vec3 s4 = vec3(1.00, 0.82, 0.24);
+        vec3 col = mix(s0, s1, smoothstep(0.10, 0.42, v));
+        col = mix(col, s2, smoothstep(0.35, 0.72, u));
+        col = mix(col, s3, smoothstep(0.55, 0.92, v * 0.68 + (1.0 - u) * 0.32));
+        haloTone = vec3(0.48, 0.92, 1.00);
+        return mix(col, s4, pow(fres, 1.8) * 0.66);
+      }
+
+      // v3's signature Gaussian Vogel-disk Optical Airbrush Blur — upgraded to 28 taps with STATIC IGN rotation
+      // -> keeps 100% of v3's silky optical blur & airbrush softness with ZERO trembling!
+      float sampleBlurredType(vec2 uv, float radius) {
+        if (uv.x < 0.0 || uv.x > 1.0 || uv.y < 0.0 || uv.y > 1.0) return 0.0;
+        if (radius < 0.0004) return texture(uTypeTex, uv).a;
+        float acc = 0.0;
+        float wSum = 0.0;
+        float rot = ign(gl_FragCoord.xy) * TAU;
+        for (int i = 0; i < 28; i++) {
+          float fi = float(i);
+          float ang = fi * 2.3999632 + rot;
+          float r = sqrt((fi + 0.5) / 28.0) * radius;
+          vec2 off = vec2(cos(ang), sin(ang)) * r * vec2(1.25, 1.0);
+          float w = exp(-r * r / max(radius * radius * 0.42, 1e-6));
+          acc += texture(uTypeTex, clamp(uv + off, 0.0, 1.0)).a * w;
+          wSum += w;
+        }
+        return acc / wSum;
+      }
+
+      void main() {
+        float ph = (uTime / 12.0) * TAU;
+        vec2 uv = vUv;
+        float aspect = uRes.x / uRes.y; // 0.8
+        vec2 pScreen = (uv - 0.5) * vec2(aspect * 2.0, 2.0); // x in [-0.8, 0.8], y in [-1, 1]
+
+        // Exact v3 tactile paper white (micro fibers + warm print grain) or charcoal
+        float paperFib = (hash12(floor(gl_FragCoord.xy * 0.8)) - 0.5) * 0.018
+                       + (hash12(gl_FragCoord.xy) - 0.5) * 0.020;
+        vec3 bgWhite = vec3(0.986, 0.985, 0.978) + vec3(paperFib);
+        vec3 bgDark  = vec3(0.080, 0.082, 0.088) + vec3(paperFib * 0.7);
+        vec3 bg = mix(bgWhite, bgDark, uDark);
+
+        // Exact v3 soft airbrushed colored cast shadow below the sculpture
+        float dShadow = mapFluid(vec3(pScreen - vec2(0.02, -0.14), 0.0), ph);
+        vec3 tmpH;
+        vec3 shadowHue = evalPalette(pScreen.x * 0.5 + 0.5, 0.5, 0.15, tmpH);
+        float shadowMask = exp(-max(dShadow + 0.06, 0.0) * 9.0) * (uDark > 0.5 ? 0.22 : 0.34);
+        vec3 col = mix(bg, mix(bg, shadowHue, 0.80), shadowMask);
+
+        // Crisp central Korean title on fine paper
+        vec2 typeUv = vec2(uv.x, 1.0 - uv.y);
+        float crispType = texture(uTypeTex, typeUv).a;
+        vec3 inkCol = mix(vec3(0.075, 0.082, 0.105), vec3(0.95, 0.96, 0.98), uDark);
+        col = mix(col, inkCol, crispType * 0.94);
+
+        // Gentle telephoto perspective (keeps v3's exact full scale + subtle 3D depth!)
+        vec3 ro = vec3(pScreen * 0.94, 2.4);
+        vec3 rd = normalize(vec3(pScreen * 0.06, -1.0));
+
+        float t = 0.0;
+        float minD = 1e5;
+        bool hit = false;
+        vec3 hitPos = vec3(0.0);
+
+        for (int i = 0; i < 52; i++) {
+          vec3 pos = ro + rd * t;
+          float d = mapFluid(pos, ph);
+          minD = min(minD, d);
+          if (d < 0.0016) {
+            hit = true;
+            hitPos = pos;
+            break;
+          }
+          t += d;
+          if (t > 4.6) break;
+        }
+
+        if (hit) {
+          vec3 N = calcNormal(hitPos, ph);
+          float ndv = clamp(dot(N, -rd), 0.0, 1.0);
+          float fres = 1.0 - ndv;
+
+          float innerD = -mapFluid(hitPos + rd * 0.16, ph);
+          float thickness = clamp(innerD * 3.0 + ndv * 0.45, 0.0, 1.0);
+
+          float gu = clamp(hitPos.x * 0.52 + 0.5 + N.x * 0.24 + 0.06 * sin(ph), 0.0, 1.0);
+          float gv = clamp(hitPos.y * 0.48 + 0.5 + N.y * 0.22 + 0.05 * cos(ph), 0.0, 1.0);
+          vec3 haloTone;
+          vec3 baseHue = evalPalette(gu, gv, fres, haloTone);
+
+          // Exact v3 velvety wrap illumination (ZERO shiny plastic!)
+          vec3 L1 = normalize(vec3(-0.5, 0.78, 0.88));
+          float wrap = clamp((dot(N, L1) + 0.65) / 1.65, 0.0, 1.0);
+          vec3 bodyCol = baseHue * mix(0.84, 1.08, wrap);
+
+          // Exact v3 Cauchy RGB Chromatic Dispersion + Gaussian Optical Airbrush Blur!
+          float refrAmt = (0.020 + 0.032 * thickness) * uDisp;
+          float dispSpread = 0.24 * uDisp;
+          vec2 uvR = typeUv - N.xy * refrAmt * (1.0 - dispSpread);
+          vec2 uvG = typeUv - N.xy * refrAmt;
+          vec2 uvB = typeUv - N.xy * refrAmt * (1.0 + dispSpread);
+
+          float blurR = mix(0.0035, 0.019, thickness * uBlur);
+          float tR = sampleBlurredType(uvR, blurR);
+          float tG = sampleBlurredType(uvG, blurR);
+          float tB = sampleBlurredType(uvB, blurR);
+          vec3 blurredMask = vec3(tR, tG, tB);
+
+          vec3 refracted = bodyCol;
+
+          if (uWhiteGlow > 0.5) {
+            // WHITE GLOW MODE built DIRECTLY on v3's Gaussian airbrush blur!
+            // 1) Deepen body subtly so glowing soft-white airbrush letters pop cleanly
+            vec3 richBody = mix(bodyCol, bodyCol * bodyCol * 0.55 + bodyCol * 0.48, 0.42 * (1.0 - uDark));
+            // 2) Second wider optical Gaussian airbrush halo (true photographic bloom, NOT hard SDF neon!)
+            float wideGlow = sampleBlurredType(uvG, blurR * 2.5 + 0.014 * uGlow);
+            float insideVis = smoothstep(0.06, 0.46, ndv);
+
+            // Soft colored halation bleed around the optically blurred white letters
+            refracted = richBody + haloTone * wideGlow * (0.52 * uGlow * insideVis);
+            // Blazing soft-blurred white letterforms with subtle RGB optical edge fringes!
+            vec3 whiteBloom = mix(vec3(0.92, 0.98, 1.0), vec3(1.0), clamp(uGlow, 0.0, 1.0));
+            refracted = mix(refracted, whiteBloom, blurredMask * (0.95 * insideVis));
+            // Boost slightly where thick blurred white overlaps
+            refracted += haloTone * (wideGlow * (1.0 - tG)) * (0.35 * uGlow * insideVis);
+          } else {
+            // Exact v3 DARK INK mode
+            vec3 deepTint = (uDark > 0.5)
+              ? mix(vec3(0.98, 0.99, 1.0), bodyCol * 1.35, 0.28)
+              : mix(bodyCol * 0.18, vec3(0.01, 0.05, 0.34), 0.56);
+            vec3 inkMask = blurredMask * (0.84 * smoothstep(0.06, 0.48, ndv));
+            refracted = mix(bodyCol, deepTint, inkMask);
+          }
+
+          // Exact v3 delicate top-left soft airbrush glass sheen
+          float sheen = pow(clamp(dot(N, normalize(vec3(-0.34, 0.72, 0.76))), 0.0, 1.0), 10.0);
+          refracted = mix(refracted, vec3(1.0), sheen * (uDark > 0.5 ? 0.18 : 0.44));
+
+          // Exact v3 silky frosted milky rim halo on white paper / spectral edge glow on charcoal
+          if (uDark < 0.5) {
+            vec3 rimTarget = mix(bgWhite, mix(baseHue, haloTone, 0.4 * uGlow), 0.24 + 0.14 * uGlow);
+            refracted = mix(refracted, rimTarget, pow(fres, 1.75) * 0.70);
+          } else {
+            vec3 rimCol = evalPalette(fract(gu + 0.20), gv, 1.0, tmpH);
+            refracted += rimCol * pow(fres, 2.2) * (0.36 + 0.20 * uGlow);
+          }
+
+          float volAlpha = smoothstep(0.0, 0.38, ndv) * 0.88 + 0.12;
+          col = mix(col, refracted, volAlpha);
+        } else {
+          // v3 silky outer airbrush mist halo + subtle extra radiance from uGlow
+          float halo = exp(-max(minD, 0.0) * mix(24.0, 9.5, clamp(uBlur * 0.65 + uGlow * 0.35, 0.0, 1.0)));
+          vec3 mistHalo;
+          vec3 mistHue = evalPalette(pScreen.x * 0.5 + 0.5, pScreen.y * 0.45 + 0.5, 0.65, mistHalo);
+          if (uDark > 0.5) {
+            col += mix(mistHue, mistHalo, 0.4) * halo * (0.24 + 0.22 * uGlow);
+          } else {
+            col = mix(col, mix(bgWhite, mix(mistHue, mistHalo, 0.35), 0.38 + 0.16 * uGlow), halo * (0.36 + 0.20 * uGlow));
+          }
+        }
+
+        // Exact v3 tactile airbrush stipple grain (STATIC per pixel -> rich texture, ZERO jitter!)
+        float g1 = hash12(gl_FragCoord.xy + vec2(13.7, 7.1));
+        float g2 = hash12(gl_FragCoord.xy * 1.17 - vec2(5.3, 19.7));
+        float grain = (g1 + g2) * 0.5 - 0.5;
+        float grainAmp = mix(0.032, 0.105, uBlur) * (uDark > 0.5 ? 1.25 : 0.90);
+        col += vec3(grain * grainAmp);
+
+        fragColor = vec4(clamp(col, 0.0, 1.0), 1.0);
+      }
+    `;
+
+    function compile(type, src) {
+      const sh = gl.createShader(type);
+      gl.shaderSource(sh, src);
+      gl.compileShader(sh);
+      if (!gl.getShaderParameter(sh, gl.COMPILE_STATUS)) {
+        const log = gl.getShaderInfoLog(sh);
+        console.error(log);
+        throw new Error(log);
+      }
+      return sh;
+    }
+
+    const prog = gl.createProgram();
+    gl.attachShader(prog, compile(gl.VERTEX_SHADER, VS));
+    gl.attachShader(prog, compile(gl.FRAGMENT_SHADER, FS));
+    gl.linkProgram(prog);
+    if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(prog));
+    gl.useProgram(prog);
+
+    const quad = gl.createBuffer();
+    gl.bindBuffer(gl.ARRAY_BUFFER, quad);
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1, 1,-1, -1,1, 1,1]), gl.STATIC_DRAW);
+    const aPos = gl.getAttribLocation(prog, "aPos");
+    gl.enableVertexAttribArray(aPos);
+    gl.vertexAttribPointer(aPos, 2, gl.FLOAT, false, 0, 0);
+
+    const typeTex = gl.createTexture();
+    gl.activeTexture(gl.TEXTURE0);
+    gl.bindTexture(gl.TEXTURE_2D, typeTex);
+    function uploadTypeTex() {
+      gl.bindTexture(gl.TEXTURE_2D, typeTex);
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, typeCanvas);
+    }
+    uploadTypeTex();
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+
+    const U = {
+      res: gl.getUniformLocation(prog, "uRes"),
+      time: gl.getUniformLocation(prog, "uTime"),
+      palette: gl.getUniformLocation(prog, "uPalette"),
+      dark: gl.getUniformLocation(prog, "uDark"),
+      whiteGlow: gl.getUniformLocation(prog, "uWhiteGlow"),
+      scale: gl.getUniformLocation(prog, "uScale"),
+      blend: gl.getUniformLocation(prog, "uBlend"),
+      disp: gl.getUniformLocation(prog, "uDisp"),
+      blur: gl.getUniformLocation(prog, "uBlur"),
+      glow: gl.getUniformLocation(prog, "uGlow"),
+      typeTex: gl.getUniformLocation(prog, "uTypeTex"),
+    };
+    gl.uniform1i(U.typeTex, 0);
+
+    // ============================================================
+    // 3. UI Controls & Deterministic 12s Export
+    // ============================================================
+    const frameEl = document.getElementById("poster-frame");
+
+    function wireSeg(id, getVal, onSet) {
+      const el = document.getElementById(id);
+      const sync = () => {
+        const v = String(getVal());
+        el.querySelectorAll("button").forEach((b) => b.classList.toggle("active", b.dataset.val === v));
+      };
+      sync();
+      el.addEventListener("click", (e) => {
+        const b = e.target.closest("button");
+        if (!b) return;
+        onSet(b.dataset.val);
+        sync();
+      });
+    }
+
+    wireSeg("seg-textmode", () => state.textMode, (v) => { state.textMode = v; });
+    wireSeg("seg-ground", () => state.ground, (v) => { state.ground = v; });
+    wireSeg("seg-palette", () => state.palette, (v) => { state.palette = parseInt(v, 10); });
+
+    const bindRange = (id, outId, key, suffix = "") => {
+      const r = document.getElementById(id);
+      const o = document.getElementById(outId);
+      r.value = state[key];
+      o.textContent = state[key].toFixed(2) + suffix;
+      r.addEventListener("input", () => {
+        state[key] = parseFloat(r.value);
+        o.textContent = state[key].toFixed(2) + suffix;
+      });
+    };
+    bindRange("rng-scale", "val-scale", "scale", "×");
+    bindRange("rng-blend", "val-blend", "blend");
+    bindRange("rng-disp", "val-disp", "disp");
+    bindRange("rng-blur", "val-blur", "blur");
+    bindRange("rng-glow", "val-glow", "glow");
+
+    const rngTime = document.getElementById("rng-time");
+    const valTime = document.getElementById("val-time");
+    const btnPlay = document.getElementById("btn-play");
+    const btnPlus = document.getElementById("btn-plus");
+
+    const syncPlay = () => { btnPlay.textContent = state.playing ? "PAUSE" : "PLAY"; };
+    const syncPlus = () => { btnPlus.textContent = state.showPlus ? "+ MARK: ON" : "+ MARK: OFF"; };
+    syncPlay();
+    syncPlus();
+
+    btnPlay.addEventListener("click", () => { state.playing = !state.playing; syncPlay(); });
+    btnPlus.addEventListener("click", () => {
+      state.showPlus = !state.showPlus;
+      renderTypography();
+      uploadTypeTex();
+      syncPlus();
+    });
+    rngTime.addEventListener("input", () => {
+      state.t = parseFloat(rngTime.value);
+      state.playing = false;
+      syncPlay();
+    });
+
+    window.addEventListener("keydown", (e) => {
+      if (e.code === "Space") { e.preventDefault(); state.playing = !state.playing; syncPlay(); }
+      else if (e.key === "h" || e.key === "H") { document.body.classList.toggle("hide-ui"); resize(); }
+    });
+
+    function resize() {
+      const rect = frameEl.getBoundingClientRect();
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = Math.max(2, Math.round(rect.width * dpr));
+      canvas.height = Math.max(2, Math.round(rect.height * dpr));
+      gl.viewport(0, 0, canvas.width, canvas.height);
+    }
+    window.addEventListener("resize", resize);
+    resize();
+
+    function draw(t) {
+      gl.uniform2f(U.res, canvas.width, canvas.height);
+      gl.uniform1f(U.time, t);
+      gl.uniform1i(U.palette, state.palette);
+      gl.uniform1f(U.dark, state.ground === "dark" ? 1.0 : 0.0);
+      gl.uniform1f(U.whiteGlow, state.textMode === "glow" ? 1.0 : 0.0);
+      gl.uniform1f(U.scale, state.scale);
+      gl.uniform1f(U.blend, state.blend);
+      gl.uniform1f(U.disp, state.disp);
+      gl.uniform1f(U.blur, state.blur);
+      gl.uniform1f(U.glow, state.glow);
+      gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+    }
+
+    document.getElementById("btn-png").addEventListener("click", () => {
+      const pw = canvas.width, ph = canvas.height;
+      canvas.width = 1080; canvas.height = 1350;
+      gl.viewport(0, 0, 1080, 1350);
+      draw(state.t);
+      const a = document.createElement("a");
+      a.download = `new-tool-airbrush-${state.textMode}-${state.t.toFixed(1)}s.png`;
+      a.href = canvas.toDataURL("image/png");
+      a.click();
+      canvas.width = pw; canvas.height = ph;
+      gl.viewport(0, 0, pw, ph);
+    });
+
+    const btnRec = document.getElementById("btn-rec");
+    btnRec.addEventListener("click", async () => {
+      if (btnRec.disabled) return;
+      btnRec.disabled = true;
+      btnRec.textContent = "REC...";
+      const pw = canvas.width, ph = canvas.height;
+      const prevPlaying = state.playing;
+      state.playing = false;
+      canvas.width = 1080; canvas.height = 1350;
+      gl.viewport(0, 0, 1080, 1350);
+
+      const stream = canvas.captureStream(60);
+      const mime = MediaRecorder.isTypeSupported("video/webm;codecs=vp9")
+        ? "video/webm;codecs=vp9"
+        : "video/webm";
+      const rec = new MediaRecorder(stream, { mimeType: mime, videoBitsPerSecond: 16_000_000 });
+      const chunks = [];
+      rec.ondataavailable = (e) => { if (e.data.size) chunks.push(e.data); };
+      const done = new Promise((r) => { rec.onstop = r; });
+
+      rec.start();
+      const t0 = performance.now();
+      while (true) {
+        const el = (performance.now() - t0) / 1000;
+        if (el >= LOOP) break;
+        draw(el);
+        await new Promise((r) => requestAnimationFrame(r));
+      }
+      rec.stop();
+      await done;
+
+      const a = document.createElement("a");
+      a.download = `new-tool-airbrush-${state.textMode}-12s.webm`;
+      a.href = URL.createObjectURL(new Blob(chunks, { type: mime }));
+      a.click();
+
+      canvas.width = pw; canvas.height = ph;
+      gl.viewport(0, 0, pw, ph);
+      state.playing = prevPlaying;
+      btnRec.disabled = false;
+      btnRec.textContent = "REC 12s";
+    });
+
+    let prev = performance.now();
+    window.__READY__ = true;
+    function tick(now) {
+      const dt = Math.min(0.05, (now - prev) / 1000);
+      prev = now;
+      if (state.playing) state.t = (state.t + dt) % LOOP;
+      draw(state.t);
+      valTime.textContent = `${state.t.toFixed(2)}s`;
+      rngTime.value = state.t.toFixed(2);
+      requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+  </script>
+</body>
+</html>

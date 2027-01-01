@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>디자이너를 위한 *새로운* 도구</title>
+<meta property="og:title" content="디자이너를 위한 *새로운* 도구">
+<meta property="og:image" content="https://damagethundercat.github.io/designers-new-tool/media/01-cover.png">
+<style>
+  * { margin: 0; box-sizing: border-box; }
+  html, body { height: 100%; background: #e9eaed; overflow: hidden; }
+  main {
+    --h: min(100dvh, 125vw);
+    height: 100dvh; display: flex; align-items: center; gap: 2px;
+    overflow-x: auto; overflow-y: hidden; scrollbar-width: none; outline: none;
+  }
+  main::-webkit-scrollbar { display: none; }
+  video { flex: none; height: var(--h); aspect-ratio: 4 / 5; display: block; background: #fff; }
+  @media (max-width: 700px) { main { scroll-snap-type: x mandatory; } video { scroll-snap-align: center; } }
+</style>
+</head>
+<body>
+<main tabindex="0">
+  <video src="media/01-cover.mp4" poster="media/01-cover.png" autoplay muted loop playsinline></video>
+  <video src="media/02-overview.mp4" poster="media/02-overview.png" autoplay muted loop playsinline></video>
+  <video src="media/03-tutors.mp4" poster="media/03-tutors.png" autoplay muted loop playsinline></video>
+  <video src="media/04-week1.mp4" poster="media/04-week1.png" autoplay muted loop playsinline></video>
+  <video src="media/05-week2.mp4" poster="media/05-week2.png" autoplay muted loop playsinline></video>
+  <video src="media/06-week3.mp4" poster="media/06-week3.png" autoplay muted loop playsinline></video>
+</main>
+<script>
+  const strip = document.querySelector("main");
+  const videos = [...document.querySelectorAll("video")];
+  const play = () => videos.forEach((v) => v.paused && v.play().catch(() => {}));
+  // Vertical wheel scrolls the spread sideways
+  strip.addEventListener("wheel", (e) => {
+    if (e.ctrlKey || Math.abs(e.deltaX) >= Math.abs(e.deltaY)) return;
+    e.preventDefault();
+    strip.scrollLeft += e.deltaY * (e.deltaMode === 1 ? 32 : 1);
+  }, { passive: false });
+  addEventListener("keydown", (e) => {
+    const dir = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
+    if (!dir) return;
+    e.preventDefault();
+    strip.scrollBy({ left: dir * (videos[0].offsetWidth + 2), behavior: "smooth" });
+  });
+  // Low-power mode can block autoplay until the first touch
+  addEventListener("pointerdown", play);
+  document.addEventListener("visibilitychange", () => document.hidden || play());
+</script>
+</body>
+</html>
