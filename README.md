@@ -1,7 +1,7 @@
 # 디자이너를 위한 \*움직이는\* 도구
 
-- 영상 보기: https://damagethundercat.github.io/designers-new-tool/
-- 실시간 WebGL: [캐러셀](https://damagethundercat.github.io/designers-new-tool/carousel/) · [포스터](https://damagethundercat.github.io/designers-new-tool/poster/)
+- 영상 보기: https://damagethundercat.github.io/designers-moving-tool/
+- 실시간 WebGL: [캐러셀](https://damagethundercat.github.io/designers-moving-tool/carousel/) · [포스터](https://damagethundercat.github.io/designers-moving-tool/poster/)
 
 | 경로 | 내용 |
 |---|---|
