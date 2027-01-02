@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>디자이너를 위한 *새로운* 도구 — Instagram Carousel (6 Artboards · 1080×1350)</title>
+  <title>디자이너를 위한 *움직이는* 도구 — Instagram Carousel (6 Artboards · 1080×1350)</title>
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
   <style>
@@ -611,6 +611,18 @@
     /* Caption height may shift the media box by 1-2px: fill instead of letterboxing */
     .plate-media.framed:not(.white-card) img { object-fit: cover; }
   </style>
+  <style id="lens-cover">
+    @font-face {
+      font-family: "Pretendard Variable"; font-weight: 45 920;
+      src: url("assets/PretendardVariable.woff2") format("woff2");
+    }
+    section[data-artboard="01-cover"] { background: #fff; color: #131519; }
+    /* DOM text is the source; the opaque canvas above redraws it */
+    .lens-title { position: absolute; left: 0; width: 100%; margin: 0; text-align: center; line-height: 1; font-family: "Pretendard Variable", sans-serif; font-weight: 800; letter-spacing: 0; white-space: nowrap; }
+    .lens-logo { position: absolute; width: 96px; height: 96px; fill: currentColor; }
+    .lens-plus { position: absolute; left: 520px; top: 1168px; width: 40px; height: 40px; fill: currentColor; }
+    .lens-canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+  </style>
   <style id="paseo-board-overrides">
   [data-artboard="02-overview"] > div.info-layer:nth-of-type(2) > footer.info-footer > span:nth-of-type(2) {
     display: none !important;
@@ -687,20 +699,21 @@
          01 / COVER (Editable DOM Type + Live Transparent WebGL2 Metaball)
     ============================================================ -->
     <section data-artboard="01-cover" data-width="1080" data-height="1350">
-      <div class="slide-grain" data-no-refract></div>
-      <div class="cover-layer">
-        <h1 class="cover-line cover-line-1">디자이너를</h1>
-        <p class="cover-line cover-line-2">위한</p>
-        <p class="cover-line cover-line-3">*새로운*</p>
-        <p class="cover-line cover-line-4">도구</p>
-        <div class="cover-plus" aria-label="플러스 마크">
-          <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <line x1="0" y1="20" x2="40" y2="20" stroke="currentColor" stroke-width="3.5"/>
-            <line x1="20" y1="0" x2="20" y2="40" stroke="currentColor" stroke-width="3.5"/>
-          </svg>
-        </div>
-      </div>
-      <canvas id="gl-cover" class="metaball-canvas" width="1080" height="1350"></canvas>
+      <p class="lens-title" style="font-size:140px; top:285px">디자이너를</p>
+      <p class="lens-title" style="font-size:152px; top:449px">위한</p>
+      <p class="lens-title" data-layer="outer" style="font-size:200px; top:618px">*움직이는*</p>
+      <p class="lens-title" data-layer="outer" style="font-size:242px; top:834px">도구</p>
+      <!-- visible only inside the liquid, like the logos below -->
+      <p class="lens-title" data-layer="inner" style="font-size:244px; top:596px">*가변적*</p>
+      <p class="lens-title" data-layer="inner" style="font-size:152px; top:879px">소프트웨어</p>
+      <svg class="lens-logo" aria-label="After Effects" viewBox="0 0 24 24" style="left:257px; top:477px"><path fill-rule="evenodd" d="M8.54 10.73c-.1-.31-.19-.61-.29-.92s-.19-.6-.27-.89c-.08-.28-.15-.54-.22-.78h-.02c-.09.43-.2.86-.34 1.29-.15.48-.3.98-.46 1.48-.13.51-.29.98-.44 1.4h2.54c-.06-.21-.14-.46-.23-.72-.09-.27-.18-.56-.27-.86zm8.58-.29c-.55-.03-1.07.26-1.33.76-.12.23-.19.47-.22.72h2.109c.26 0 .45 0 .57-.01.08-.01.16-.03.23-.08v-.1c0-.13-.021-.25-.061-.37-.178-.56-.708-.94-1.298-.92zM19.75.3H4.25C1.9.3 0 2.2 0 4.55v14.9c0 2.35 1.9 4.25 4.25 4.25h15.5c2.35 0 4.25-1.9 4.25-4.25V4.55C24 2.2 22.1.3 19.75.3zm-7.04 16.511h-2.09c-.07.01-.14-.041-.16-.11l-.82-2.4H5.92l-.76 2.36c-.02.09-.1.15-.19.14H3.09c-.11 0-.14-.06-.11-.18L6.2 7.39c.03-.1.06-.19.1-.31.04-.21.06-.43.06-.65-.01-.05.03-.1.08-.11h2.59c.07 0 .12.03.13.08l3.65 10.25c.03.11.001.161-.1.161zm7.851-3.991c-.021.189-.031.33-.041.42-.01.07-.069.13-.14.13-.06 0-.17.01-.33.021-.159.02-.35.029-.579.029-.23 0-.471-.04-.73-.04h-3.17c.039.31.14.62.31.89.181.271.431.48.729.601.4.17.841.26 1.281.25.35-.011.699-.04 1.039-.11.311-.039.61-.119.891-.23.05-.039.08-.02.08.08v1.531c0 .039-.01.08-.021.119-.021.03-.04.051-.069.07-.32.14-.65.24-1 .3-.471.09-.94.13-1.42.12-.761 0-1.4-.12-1.92-.35-.49-.211-.921-.541-1.261-.95-.319-.39-.55-.83-.69-1.31-.14-.471-.209-.961-.209-1.461 0-.539.08-1.07.25-1.59.16-.5.41-.96.75-1.37.33-.4.739-.72 1.209-.95.471-.23 1.03-.31 1.67-.31.531-.01 1.06.09 1.55.31.41.18.77.45 1.05.8.26.34.47.72.601 1.14.129.4.189.81.189 1.22 0 .24-.01.45-.019.64z"/></svg>
+      <svg class="lens-logo" aria-label="Chrome" viewBox="0 0 24 24" style="left:727px; top:477px"><path fill-rule="evenodd" d="M12 0C8.21 0 4.831 1.757 2.632 4.501l3.953 6.848A5.454 5.454 0 0 1 12 6.545h10.691A12 12 0 0 0 12 0zM1.931 5.47A11.943 11.943 0 0 0 0 12c0 6.012 4.42 10.991 10.189 11.864l3.953-6.847a5.45 5.45 0 0 1-6.865-2.29zm13.342 2.166a5.446 5.446 0 0 1 1.45 7.09l.002.001h-.002l-5.344 9.257c.206.01.413.016.621.016 6.627 0 12-5.373 12-12 0-1.54-.29-3.011-.818-4.364zM12 16.364a4.364 4.364 0 1 1 0-8.728 4.364 4.364 0 0 1 0 8.728Z"/></svg>
+      <svg class="lens-logo" aria-label="Safari" viewBox="0 0 24 24" style="left:327px; top:1037px"><path fill-rule="evenodd" d="M12 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0zm-.004.953h.006c.063 0 .113.05.113.113v1.842c0 .063-.05.113-.113.113h-.006a.112.112 0 0 1-.113-.113V1.066c0-.063.05-.113.113-.113zm-.941.041c.056.001.104.046.11.104l.077.918a.112.112 0 0 1-.101.12h-.01a.11.11 0 0 1-.12-.1l-.08-.919a.112.112 0 0 1 .102-.12h.01l.012-.003zm1.892 0H12.965a.113.113 0 0 1 .103.121l-.08.92a.111.111 0 0 1-.12.102h-.009a.111.111 0 0 1-.101-.121l.078-.92a.112.112 0 0 1 .111-.102zm-2.838.123a.11.11 0 0 1 .106.092l.32 1.818c.01.06-.03.119-.09.13l-.01.001a.111.111 0 0 1-.128-.09l-.32-1.818a.111.111 0 0 1 .09-.129l.01-.002a.103.103 0 0 1 .022-.002zm3.784.002h.021l.008.002c.061.01.102.07.092.131l-.32 1.814c-.011.062-.07.101-.132.09h-.005a.113.113 0 0 1-.092-.13l.32-1.815a.111.111 0 0 1 .108-.092zm-4.715.203c.048.002.09.035.103.084l.239.893a.112.112 0 0 1-.079.139l-.005.001a.114.114 0 0 1-.14-.08l-.237-.894a.11.11 0 0 1 .078-.137l.006-.002a.123.123 0 0 1 .035-.004zm5.644 0a.11.11 0 0 1 .033.004l.006.002c.06.016.097.079.08.139l-.24.892a.112.112 0 0 1-.137.08l-.005-.002a.114.114 0 0 1-.08-.138l.24-.893a.112.112 0 0 1 .103-.084zm-6.562.285a.11.11 0 0 1 .107.073L9 3.42a.107.107 0 0 1-.064.139l-.012.005a.11.11 0 0 1-.14-.066L8.15 1.76a.11.11 0 0 1 .065-.14l.014-.005a.106.106 0 0 1 .03-.008zm7.469.002c.014 0 .028.001.042.006l.012.006c.057.02.087.082.067.139l-.633 1.738a.11.11 0 0 1-.14.066l-.013-.003A.11.11 0 0 1 15 3.42l.633-1.738a.108.108 0 0 1 .096-.073zm-8.352.366a.112.112 0 0 1 .105.064l.393.838a.112.112 0 0 1-.055.148l-.008.004a.11.11 0 0 1-.146-.054l-.395-.838a.112.112 0 0 1 .055-.149l.008-.004a.11.11 0 0 1 .043-.01zm9.246 0a.11.11 0 0 1 .043.01l.006.003a.11.11 0 0 1 .053.149l-.391.838a.112.112 0 0 1-.148.054l-.006-.002a.112.112 0 0 1-.055-.148l.393-.84a.112.112 0 0 1 .105-.064zm-10.092.44c.04-.002.08.018.102.056l.922 1.597a.113.113 0 0 1-.041.155l-.006.002a.113.113 0 0 1-.154-.041l-.922-1.598a.113.113 0 0 1 .04-.154l.007-.002a.11.11 0 0 1 .052-.016zm10.94.001c.018 0 .035.004.052.014l.004.002a.114.114 0 0 1 .041.156l-.923 1.596a.114.114 0 0 1-.157.04l-.004-.001a.112.112 0 0 1-.04-.155l.925-1.595a.113.113 0 0 1 .102-.057zM5.729 2.93a.11.11 0 0 1 .093.047l.532.753a.114.114 0 0 1-.028.159l-.004.002a.114.114 0 0 1-.158-.028l-.531-.752a.114.114 0 0 1 .027-.158l.006-.002a.113.113 0 0 1 .063-.021zm12.542 0a.11.11 0 0 1 .063.02l.006.003a.112.112 0 0 1 .027.156l-.531.756a.112.112 0 0 1-.156.028l-.006-.004a.112.112 0 0 1-.028-.157l.532-.755a.11.11 0 0 1 .093-.047zm.747.578a.11.11 0 0 1 .08.027l.006.004c.047.04.053.111.013.158L17.932 5.11a.11.11 0 0 1-.157.016l-.005-.006a.11.11 0 0 1-.014-.156l1.185-1.414a.114.114 0 0 1 .077-.041zM4.984 3.51a.11.11 0 0 1 .077.039L6.244 4.96a.112.112 0 0 1-.014.158l-.003.004a.112.112 0 0 1-.159-.014L4.883 3.697a.112.112 0 0 1 .013-.158l.006-.004a.111.111 0 0 1 .082-.025zm-.714.64c.027 0 .055.01.076.032l.658.66a.107.107 0 0 1 0 .152l-.01.01a.107.107 0 0 1-.152 0l-.66-.658a.11.11 0 0 1 0-.155l.01-.01a.111.111 0 0 1 .078-.03zm15.462 0c.028 0 .055.01.077.032l.007.007a.109.109 0 0 1 0 .155l-.658.66a.109.109 0 0 1-.154 0l-.008-.008a.109.109 0 0 1 0-.154l.658-.66a.11.11 0 0 1 .078-.032zm.707.66c.038 0 .071.02.092.075a.112.112 0 0 1-.023.117l-7.606 8.08c-3.084 2.024-6.149 4.04-9.222 6.05-.078.051-.17.082-.211-.028a.112.112 0 0 1 .023-.118l7.594-8.08c3.084-2.023 6.161-4.039 9.234-6.049a.247.247 0 0 1 .12-.046zm-16.824.045a.109.109 0 0 1 .08.026l1.416 1.187a.11.11 0 0 1 .014.157l-.006.005a.11.11 0 0 1-.156.014L3.549 5.057a.109.109 0 0 1-.014-.155l.006-.007a.108.108 0 0 1 .074-.04zm17.336.756c.036 0 .072.017.094.05l.004.003a.114.114 0 0 1-.028.158l-.753.53a.112.112 0 0 1-.157-.028l-.004-.004a.114.114 0 0 1 .028-.158l.754-.53a.113.113 0 0 1 .062-.02zm-17.904.002c.02 0 .042.007.06.02l.76.531c.05.035.06.103.026.152l-.006.01a.109.109 0 0 1-.153.026l-.76-.532a.109.109 0 0 1-.025-.152l.006-.01a.108.108 0 0 1 .092-.045zm-.512.803c.018 0 .036.006.053.016l1.596.923a.111.111 0 0 1 .04.153l-.003.006a.111.111 0 0 1-.153.04L2.473 6.63a.111.111 0 0 1-.041-.152l.004-.006a.11.11 0 0 1 .1-.055zm18.932 0a.11.11 0 0 1 .1.055l.001.004a.113.113 0 0 1-.04.154l-1.596.926a.113.113 0 0 1-.155-.041l-.002-.004a.113.113 0 0 1 .041-.155l1.596-.925a.115.115 0 0 1 .055-.014zm-19.373.846c.014 0 .029.003.043.01l.838.392a.11.11 0 0 1 .052.147l-.004.01a.11.11 0 0 1-.146.052l-.838-.393a.11.11 0 0 1-.053-.146l.004-.01a.109.109 0 0 1 .104-.062zm19.81.002a.11.11 0 0 1 .106.062l.002.008a.11.11 0 0 1-.053.146l-.838.393a.11.11 0 0 1-.146-.053l-.004-.008a.11.11 0 0 1 .052-.146l.838-.393a.11.11 0 0 1 .043-.01zm-20.183.88c.014 0 .028.001.043.006l1.732.631a.112.112 0 0 1 .067.145l-.002.006a.11.11 0 0 1-.143.066l-1.732-.63a.113.113 0 0 1-.069-.145l.002-.004a.115.115 0 0 1 .102-.074zm20.549 0a.113.113 0 0 1 .11.075l.003.004a.115.115 0 0 1-.069.146l-1.732.629a.112.112 0 0 1-.145-.066l-.001-.006a.113.113 0 0 1 .068-.145l1.732-.63a.11.11 0 0 1 .034-.006zm-20.836.909a.11.11 0 0 1 .033.004l.892.24c.06.016.096.077.08.137l-.002.007a.11.11 0 0 1-.136.079l-.895-.239a.113.113 0 0 1-.078-.138l.002-.006a.113.113 0 0 1 .104-.084zm21.13.002a.115.115 0 0 1 .106.084v.004a.112.112 0 0 1-.078.138l-.893.239a.112.112 0 0 1-.138-.079v-.005a.112.112 0 0 1 .078-.14l.892-.237a.11.11 0 0 1 .033-.004zm-21.335.93.023.001 1.814.323c.062.01.101.069.09.13v.006a.111.111 0 0 1-.13.09l-1.815-.322a.113.113 0 0 1-.092-.131l.002-.006a.11.11 0 0 1 .108-.092zm21.519.001h.022c.052.002.1.038.109.092v.006c.01.062-.03.12-.092.13l-1.814.321a.113.113 0 0 1-.131-.092v-.005a.113.113 0 0 1 .092-.131l1.814-.32zm-21.644.944h.011l.922.084a.11.11 0 0 1 .102.119l-.002.01a.11.11 0 0 1-.121.1l-.922-.083a.11.11 0 0 1-.1-.12v-.009a.111.111 0 0 1 .11-.101zm21.779.002h.012c.056 0 .106.043.11.101v.008a.111.111 0 0 1-.1.121l-.923.08a.111.111 0 0 1-.12-.101v-.008a.111.111 0 0 1 .1-.121l.92-.08zm-11.82.73L6.091 16.95c2.02-1.324 4.039-2.646 6.066-3.976l-1.095-1.31zm11.87.219c.063 0 .114.05.114.113v.004c0 .063-.05.113-.113.113l-1.844.004a.113.113 0 0 1-.113-.113v-.004c0-.063.05-.113.113-.113l1.844-.004zm-21.869.002h1.844c.062 0 .112.05.112.111v.008c0 .062-.05.111-.112.111H1.064a.111.111 0 0 1-.11-.111v-.008c0-.061.049-.111.11-.111zm.952.875h.011a.11.11 0 0 1 .11.101v.006a.111.111 0 0 1-.102.121l-.922.08a.11.11 0 0 1-.119-.101l-.002-.006a.111.111 0 0 1 .102-.121l.922-.08zm19.955 0h.011l.922.08a.11.11 0 0 1 .102.119v.008a.112.112 0 0 1-.121.101l-.922-.08a.11.11 0 0 1-.102-.119v-.008a.111.111 0 0 1 .11-.101zm-18.924.705c.053.001.098.04.107.094l.002.004c.011.061-.03.12-.092.13l-1.812.32a.113.113 0 0 1-.13-.091v-.004a.115.115 0 0 1 .09-.133l1.811-.318a.117.117 0 0 1 .024-.002zm17.902 0c.008 0 .016 0 .024.002l1.816.32c.061.011.1.07.09.131v.004a.113.113 0 0 1-.131.092l-1.816-.32a.112.112 0 0 1-.09-.131v-.004a.113.113 0 0 1 .107-.094zM2.332 14.477a.11.11 0 0 1 .104.082l.002.005c.016.06-.02.121-.08.137l-.891.24a.112.112 0 0 1-.137-.08l-.002-.006a.112.112 0 0 1 .08-.136l.89-.239a.112.112 0 0 1 .034-.003zm19.332 0c.011 0 .024 0 .035.003l.893.239c.06.016.096.077.08.136l-.002.006a.111.111 0 0 1-.137.078l-.894-.238a.111.111 0 0 1-.078-.137l.002-.005a.109.109 0 0 1 .101-.082zm-18.213.517a.11.11 0 0 1 .11.074l.002.004a.112.112 0 0 1-.067.145l-1.732.63a.113.113 0 0 1-.145-.068l-.002-.004a.113.113 0 0 1 .069-.144L3.418 15a.11.11 0 0 1 .033-.006zm17.086 0c.015 0 .029 0 .043.006l1.734.63a.111.111 0 0 1 .067.143l-.002.008a.111.111 0 0 1-.143.067l-1.734-.631a.111.111 0 0 1-.066-.143l.002-.008a.111.111 0 0 1 .1-.072zM2.92 16.117a.109.109 0 0 1 .103.063l.004.01a.108.108 0 0 1-.052.144l-.838.393a.11.11 0 0 1-.147-.055l-.004-.008a.11.11 0 0 1 .053-.146l.838-.391a.112.112 0 0 1 .043-.01zm18.158 0a.11.11 0 0 1 .043.01l.838.39c.056.027.08.093.055.149l-.002.004a.112.112 0 0 1-.149.055l-.838-.391a.112.112 0 0 1-.054-.148l.002-.004a.112.112 0 0 1 .105-.065zm-16.957.315c.04-.001.078.02.1.056l.004.004a.11.11 0 0 1-.041.153l-1.596.921a.113.113 0 0 1-.154-.04l-.002-.005a.113.113 0 0 1 .04-.154l1.596-.922a.109.109 0 0 1 .053-.013zm15.756 0c.018 0 .036.004.053.013l1.597.924a.11.11 0 0 1 .041.152l-.002.004a.11.11 0 0 1-.152.041l-1.598-.921a.113.113 0 0 1-.04-.155l.001-.002a.111.111 0 0 1 .1-.056zm.328 1.193a.11.11 0 0 1 .06.021l.758.534c.05.035.061.102.026.152l-.004.008a.111.111 0 0 1-.154.027l-.756-.535a.109.109 0 0 1-.028-.152l.006-.008a.11.11 0 0 1 .092-.047zm-16.412.002c.035 0 .072.016.094.047l.004.008a.109.109 0 0 1-.028.152l-.756.531a.108.108 0 0 1-.152-.025l-.006-.008a.109.109 0 0 1 .028-.152l.755-.534a.107.107 0 0 1 .061-.019zm15.162.102a.112.112 0 0 1 .082.025l1.414 1.187a.11.11 0 0 1 .014.157l-.004.004a.113.113 0 0 1-.158.013L18.89 17.93a.11.11 0 0 1-.014-.157l.004-.005a.108.108 0 0 1 .074-.04zm-12.812 1.12a.11.11 0 0 1 .08.026l.007.008a.11.11 0 0 1 .014.154L5.06 20.451a.11.11 0 0 1-.155.012l-.008-.006a.11.11 0 0 1-.013-.154l1.185-1.414a.11.11 0 0 1 .075-.04zm11.703 0c.032 0 .065.015.088.042l1.181 1.41c.04.048.035.12-.013.16l-.002.002a.114.114 0 0 1-.16-.014l-1.182-1.41a.114.114 0 0 1 .013-.16l.002-.002a.115.115 0 0 1 .073-.027zm-12.928.114c.027 0 .054.01.074.031l.014.012a.107.107 0 0 1 0 .15l-.662.66a.105.105 0 0 1-.149 0l-.011-.011a.105.105 0 0 1 0-.149l.66-.662a.105.105 0 0 1 .074-.031zm14.164 0c.027 0 .053.01.074.031l.66.662a.106.106 0 0 1 0 .15l-.011.012a.106.106 0 0 1-.15-.002l-.66-.66a.106.106 0 0 1 .001-.15l.01-.012a.108.108 0 0 1 .076-.031zm-11.627.797c.018 0 .034.006.05.015l.007.004a.11.11 0 0 1 .04.15l-.921 1.598a.11.11 0 0 1-.15.041l-.008-.004a.111.111 0 0 1-.04-.152l.922-1.596a.113.113 0 0 1 .1-.056zm9.088.002a.11.11 0 0 1 .1.054l.925 1.596a.113.113 0 0 1-.04.154h-.005a.11.11 0 0 1-.152-.039l-.926-1.595a.113.113 0 0 1 .041-.155l.004-.002a.108.108 0 0 1 .053-.013zm-10.285.324c.021 0 .043.008.062.021l.004.002c.051.036.063.106.028.157l-.53.755a.112.112 0 0 1-.156.028l-.004-.002a.112.112 0 0 1-.027-.156l.53-.756a.113.113 0 0 1 .093-.05zm11.484.002c.036 0 .072.015.094.047l.53.756c.035.05.023.12-.028.156l-.004.002a.112.112 0 0 1-.156-.028l-.53-.755a.112.112 0 0 1 .028-.157l.004-.002a.112.112 0 0 1 .062-.02zm-8.863.342a.11.11 0 0 1 .043.006l.012.005c.056.02.084.081.064.137l-.633 1.74a.105.105 0 0 1-.136.063l-.014-.004a.106.106 0 0 1-.065-.137l.633-1.74a.107.107 0 0 1 .096-.07zm6.232 0a.107.107 0 0 1 .106.07l.633 1.738a.107.107 0 0 1-.065.137l-.015.006a.107.107 0 0 1-.137-.065L15 20.578a.107.107 0 0 1 .064-.137l.014-.005a.117.117 0 0 1 .033-.006zm-4.695.41c.008 0 .014 0 .021.002l.006.002c.062.01.101.067.09.129l-.318 1.812a.113.113 0 0 1-.131.092l-.004-.002a.111.111 0 0 1-.092-.129l.32-1.812a.113.113 0 0 1 .108-.094zm3.146.002c.008-.002.015 0 .022 0a.111.111 0 0 1 .107.092l.32 1.812c.012.061-.03.12-.091.131l-.004.002a.113.113 0 0 1-.13-.092l-.321-1.812a.113.113 0 0 1 .092-.131l.005-.002zm-5.79.119a.11.11 0 0 1 .042.01l.004.002a.114.114 0 0 1 .055.15l-.393.834a.112.112 0 0 1-.148.055l-.004-.002a.112.112 0 0 1-.055-.149l.393-.836a.112.112 0 0 1 .105-.064zm8.458 0a.108.108 0 0 1 .104.062l.39.84a.11.11 0 0 1-.052.147l-.008.004a.11.11 0 0 1-.146-.055l-.391-.838a.11.11 0 0 1 .053-.146l.008-.004a.11.11 0 0 1 .042-.01zm-4.236.018H12c.063 0 .115.05.115.113l.002 1.84c0 .063-.05.113-.113.113h-.006a.113.113 0 0 1-.113-.113l-.004-1.838c0-.063.05-.115.113-.115zm-2.592.578c.011 0 .022 0 .034.004l.005.002c.06.016.095.077.079.136l-.24.893a.111.111 0 0 1-.137.078l-.006-.002a.111.111 0 0 1-.078-.137l.24-.89a.113.113 0 0 1 .103-.084zm5.196.002a.11.11 0 0 1 .103.082l.24.89a.11.11 0 0 1-.078.137l-.006.002a.11.11 0 0 1-.136-.078l-.24-.89a.11.11 0 0 1 .078-.138l.005-.002a.112.112 0 0 1 .034-.003zm-3.475.302h.01l.008.002c.061.006.107.06.101.121l-.08.92a.112.112 0 0 1-.121.102h-.008a.11.11 0 0 1-.1-.121l.08-.922a.111.111 0 0 1 .11-.102zm1.736 0h.02a.11.11 0 0 1 .107.102l.08.924a.11.11 0 0 1-.101.119l-.008.002a.11.11 0 0 1-.12-.102l-.08-.924a.112.112 0 0 1 .102-.12z"/></svg>
+      <svg class="lens-logo" aria-label="Photoshop" viewBox="0 0 24 24" style="left:657px; top:1037px"><path fill-rule="evenodd" d="M9.85 8.42c-.37-.15-.77-.21-1.18-.2-.26 0-.49 0-.68.01-.2-.01-.34 0-.41.01v3.36c.14.01.27.02.39.02h.53c.39 0 .78-.06 1.15-.18.32-.09.6-.28.82-.53.21-.25.31-.59.31-1.03.01-.31-.07-.62-.23-.89-.17-.26-.41-.46-.7-.57zM19.75.3H4.25C1.9.3 0 2.2 0 4.55v14.899c0 2.35 1.9 4.25 4.25 4.25h15.5c2.35 0 4.25-1.9 4.25-4.25V4.55C24 2.2 22.1.3 19.75.3zm-7.391 11.65c-.399.56-.959.98-1.609 1.22-.68.25-1.43.34-2.25.34-.24 0-.4 0-.5-.01s-.24-.01-.43-.01v3.209c.01.07-.04.131-.11.141H5.52c-.08 0-.12-.041-.12-.131V6.42c0-.07.03-.11.1-.11.17 0 .33 0 .56-.01.24-.01.49-.01.76-.02s.56-.01.87-.02c.31-.01.61-.01.91-.01.82 0 1.5.1 2.06.31.5.17.96.45 1.34.82.32.32.57.71.73 1.14.149.42.229.85.229 1.3.001.86-.199 1.57-.6 2.13zm7.091 3.89c-.28.4-.671.709-1.12.891-.49.209-1.09.318-1.811.318-.459 0-.91-.039-1.359-.129-.35-.061-.7-.17-1.02-.32-.07-.039-.121-.109-.111-.189v-1.74c0-.029.011-.07.041-.09.029-.02.06-.01.09.01.39.23.8.391 1.24.49.379.1.779.15 1.18.15.38 0 .65-.051.83-.141.16-.07.27-.24.27-.42 0-.141-.08-.27-.24-.4-.16-.129-.489-.279-.979-.471-.51-.18-.979-.42-1.42-.719-.31-.221-.569-.51-.761-.85-.159-.32-.239-.67-.229-1.021 0-.43.12-.84.341-1.21.25-.4.619-.72 1.049-.92.469-.239 1.059-.349 1.769-.349.41 0 .83.03 1.24.09.3.04.59.12.86.23.039.01.08.05.1.09.01.04.02.08.02.12v1.63c0 .04-.02.08-.05.1-.09.02-.14.02-.18 0-.3-.16-.62-.27-.96-.34-.37-.08-.74-.13-1.12-.13-.2-.01-.41.02-.601.07-.129.03-.24.1-.31.2-.05.08-.08.18-.08.27s.04.18.101.26c.09.11.209.2.34.27.229.12.47.23.709.33.541.18 1.061.43 1.541.73.33.209.6.49.789.83.16.318.24.67.23 1.029.011.471-.129.94-.389 1.331z"/></svg>
+      <svg class="lens-logo" aria-label="ComfyUI" viewBox="0 0 24 24" style="left:352px; top:167px"><path fill-rule="evenodd" d="M5.485 23.76c-.568 0-1.026-.207-1.325-.598-.307-.402-.387-.964-.22-1.54l.672-2.315a.605.605 0 00-.1-.536.622.622 0 00-.494-.243H2.085c-.568 0-1.026-.207-1.325-.598-.307-.403-.387-.964-.22-1.54l2.31-7.917.255-.87c.343-1.18 1.592-2.14 2.786-2.14h2.313c.276 0 .519-.18.595-.442l.764-2.633C9.906 1.208 11.155.249 12.35.249l4.945-.008h3.62c.568 0 1.027.206 1.325.597.307.402.387.964.22 1.54l-1.035 3.566c-.343 1.178-1.593 2.137-2.787 2.137l-4.956.01H11.37a.618.618 0 00-.594.441l-1.928 6.604a.605.605 0 00.1.537c.118.153.3.243.495.243l3.275-.006h3.61c.568 0 1.026.206 1.325.598.307.402.387.964.22 1.54l-1.036 3.565c-.342 1.179-1.592 2.138-2.786 2.138l-4.957.01h-3.61z"/></svg>
+      <svg class="lens-logo" aria-label="Illustrator" viewBox="0 0 24 24" style="left:632px; top:167px"><path fill-rule="evenodd" d="M10.53 10.73c-.1-.31-.19-.61-.29-.92-.1-.31-.19-.6-.27-.89-.08-.28-.15-.54-.22-.78h-.02c-.09.43-.2.86-.34 1.29-.15.48-.3.98-.46 1.48-.14.51-.29.98-.44 1.4h2.54c-.06-.211-.14-.46-.23-.721-.09-.269-.18-.559-.27-.859zM19.75.3H4.25C1.9.3 0 2.2 0 4.55v14.9c0 2.35 1.9 4.25 4.25 4.25h15.5c2.35 0 4.25-1.9 4.25-4.25V4.55C24 2.2 22.1.3 19.75.3zM14.7 16.83h-2.091c-.069.01-.139-.04-.159-.11l-.82-2.38H7.91l-.76 2.35c-.02.09-.1.15-.19.141H5.08c-.11 0-.14-.061-.11-.18L8.19 7.38c.03-.1.06-.21.1-.33.04-.21.06-.43.06-.65-.01-.05.03-.1.08-.11h2.59c.08 0 .12.03.13.08l3.65 10.3c.03.109 0 .16-.1.16zm3.4-.15c0 .11-.039.16-.129.16H16.01c-.1 0-.15-.061-.15-.16v-7.7c0-.1.041-.14.131-.14h1.98c.09 0 .129.05.129.14v7.7zm-.209-9.03c-.231.24-.571.37-.911.35-.33.01-.65-.12-.891-.35-.23-.25-.35-.58-.34-.92-.01-.34.12-.66.359-.89.242-.23.562-.35.892-.35.391 0 .689.12.91.35.22.24.34.56.33.89.01.34-.11.67-.349.92z"/></svg>
+      <svg class="lens-plus" viewBox="0 0 40 40"><path d="M0 18.25H18.25V0H21.75V18.25H40V21.75H21.75V40H18.25V21.75H0Z"/></svg>
+      <canvas class="lens-canvas" width="1080" height="1350"></canvas>
     </section>
 
     <!-- ============================================================
@@ -709,10 +722,10 @@
     <section data-artboard="02-overview" data-width="1080" data-height="1350">
       <div class="slide-grain" data-no-refract></div>
       <div class="ov-layer">
-        <div class="ov-eyebrow">A *NEW* TOOL FOR DESIGNERS</div>
+        <div class="ov-eyebrow">A *MOVING* TOOL FOR DESIGNERS</div>
 
         <div class="ov-intro">
-          <p class="ov-copy">&lt;디자이너를 위한 *새로운* 도구&gt;는 익숙한 소프트웨어의 문법에 따른 작업 흐름을 깨고, AI 에이전트와 함께 자신의 환경에 최적화된 도구를 직접 설계해보는 워크숍입니다.</p>
+          <p class="ov-copy">&lt;디자이너를 위한 *움직이는* 도구&gt;는 익숙한 소프트웨어의 문법에 따른 작업 흐름을 깨고, AI 에이전트와 함께 자신의 환경에 최적화된 도구를 직접 설계해보는 워크숍입니다.</p>
           <p class="ov-copy">3주 동안 가벼운 브라우저 확장 프로그램부터 플러그인, 독립 앱까지 다양한 사례를 연구하고 공유하며, 머릿속 아이디어를 실제 작동하는 도구로 실험해봅니다.</p>
         </div>
 
@@ -735,7 +748,7 @@
             <h2 class="ov-label">일정 및 시간</h2>
           </div>
           <ul class="ov-sched-list">
-            <li>1주 차 · 1월 17일(일) 14:00–16:00 (2시간)</li>
+            <li>1주 차 · 1월 17일(일) 14:00–17:00 (3시간)</li>
             <li>2주 차 · 1월 24일(일) 14:00–17:00 (3시간)</li>
             <li>3주 차 · 1월 31일(일) 14:00–17:00 (3시간)</li>
           </ul>
@@ -817,7 +830,7 @@
 
         <div class="wk-band">
           <div class="wk-band-top">
-            <span>1월 17일(일) 14:00–16:00</span>
+            <span>1월 17일(일) 14:00–17:00</span>
           </div>
           <ul class="wk-band-list">
             <li>언어모델과 AI 에이전트의 작동 원리 이해하기</li>
@@ -853,7 +866,7 @@
 
           <figure class="plate" style="left:376px;top:548px;width:630px;height:383px;">
             <div class="plate-media app-shot framed">
-              <img src="./assets/week2-paseo-board.jpg" alt="paseo-board — 디자인 보드 플러그인" />
+              <img src="./assets/week2-paseo-board-moving.jpg" alt="paseo-board — 디자인 보드 플러그인" />
             </div>
             <figcaption class="plate-cap">
               <span class="plate-cap-left"><span class="plate-idx">B</span><span>paseo-board — 디자인 보드 플러그인</span></span>
@@ -1897,7 +1910,6 @@
     }
 
     const instances = [
-      { gl: createSyncedAirbrushInstance(document.querySelector('section[data-artboard="01-cover"]'),    document.getElementById("gl-cover"),  0, "text"),  offset: 0.0 },
       { gl: createSyncedAirbrushInstance(document.querySelector('section[data-artboard="02-overview"]'), document.getElementById("gl-info"),   1, "text"),  offset: 2.3 },
       { gl: createSyncedAirbrushInstance(document.querySelector('section[data-artboard="03-tutors"]'),   document.getElementById("gl-tutors"), 2, "text"),  offset: 4.9 },
       { gl: createSyncedAirbrushInstance(document.querySelector('section[data-artboard="04-week1"]'),    document.getElementById("gl-week1"),  3, "cards"), offset: 1.4 },
@@ -1923,6 +1935,494 @@
     }
     requestAnimationFrame(tick);
   })();
+  </script>
+  <!-- 01 cover: lens metaball (from poster-v8) -->
+  <script type="module">
+    const params = new URLSearchParams(location.search);
+    const num = (k, d) => (params.has(k) ? parseFloat(params.get(k)) : d);
+
+    // ---- Tunables -------------------------------------------------
+    const LOOP = 12;                     // seconds
+    const WEIGHT = 800;
+    const LENS_WEIGHT = [560, 900];      // weight wave running through the text inside the lens
+    // Same material as the carousel cover. Lower blend and glow = more visible bumps; crease shades the folds.
+    const LOOK = { blend: num("blend", 0.15), disp: 0.66, blur: 0.59, glow: num("glow", 0.24), crease: num("crease", 0.55), form: num("form", 0.3) };
+    const DEPTH = num("depth", 1.15); // front/back spacing of the lobes (v4: 1)
+    const FPS = 30;
+    // ---------------------------------------------------------------
+    const W = 1080, H = 1350;
+    const state = { playing: params.get("paused") !== "1", t: num("t", 0) };
+
+    const TAU = Math.PI * 2;
+    const FIELD_SCALE = num("fat", 1.36); // lobe radius (carousel cover: 1.23)
+    const FIELD_BLEND = 0.60;
+    // [x, y, z, r] for each lobe: the original v4 body, enlarged as one piece, with its two
+    // droplets budding off and merging back.
+    const SIZE = num("gap", 1.14); // spacing between lobes: smaller = they overlap and pile up more
+    const TRAVEL_Y = 0.56;  // how far it rises and sinks (v4: 0.25)
+    const CENTER_Y = -0.01;
+    function lobesAt(ph) {
+      const { sin, cos, tanh, pow } = Math, sc = FIELD_SCALE;
+      const safe = (x, y, z, r) => {
+        const lx = 0.90 - r, ly = 1.16 - r;
+        return [lx * tanh(x / lx), ly * tanh(y / ly), z * DEPTH, r];
+      };
+      const dx = sin(ph) * 0.24 + sin(ph * 2) * 0.07, dy = cos(ph) * TRAVEL_Y + CENTER_Y;
+      const sp = SIZE * (1 + 0.34 * pow(0.5 - 0.5 * cos(ph - 0.9), 1.6));
+      return [
+        safe(dx + (-0.20 * cos(ph) - 0.08) * sp, dy + (0.22 * sin(ph) + 0.10) * sp, 0.14 * sin(ph), (0.210 + 0.022 * sin(ph * 2)) * sc),
+        safe(dx + (0.24 * cos(ph - 0.6) + 0.07) * sp, dy + (0.12 * sin(ph * 2) + 0.02) * sp, -0.15 * cos(ph), (0.200 + 0.020 * cos(ph * 2 + 1.1)) * sc),
+        safe(dx + (-0.08 * sin(ph * 2) - 0.04) * sp, dy + (-0.25 * cos(ph - 0.4) - 0.08) * sp, 0.13 * cos(ph * 2), (0.190 + 0.018 * sin(ph + 2.2)) * sc),
+        safe(dx + 0.14 * sin(ph + 1.5) * sp, dy - 0.14 * sin(ph * 2 + 0.8) * sp, -0.11 * sin(ph * 2), (0.160 - 0.030 * (sp / SIZE - 1) * 2.3) * sc),
+        safe(dx - 0.26 * sin(ph + 0.4) * sp, dy - 0.18 * cos(ph + 1.2) * sp, 0.16 * sin(ph + 1), (0.152 + 0.016 * cos(ph - 1)) * sc),
+        safe((0.36 * cos(ph + 0.8) + 0.08 * sin(ph * 2)) * SIZE, (0.44 * sin(ph + 0.8) + 0.05) * SIZE + CENTER_Y, 0.12 * cos(ph), (0.108 + 0.012 * sin(ph * 2 + 0.5)) * sc),
+        safe((-0.34 * sin(ph - 0.5) - 0.05) * SIZE, (-0.44 * cos(ph - 0.5) - 0.04) * SIZE + CENTER_Y, -0.12 * sin(ph), (0.095 + 0.012 * cos(ph * 2 + 1.8)) * sc),
+      ];
+    }
+    const VS = `#version 300 es
+      in vec2 aPos;
+      out vec2 vUv;
+      void main() { vUv = aPos * 0.5 + 0.5; gl_Position = vec4(aPos, 0.0, 1.0); }
+    `;
+    const FS = `#version 300 es
+      precision highp float;
+      in vec2 vUv;
+      out vec4 fragColor;
+
+      const float TAU = 6.28318530718;
+
+      uniform vec2 uRes;
+      uniform float uTime;
+      uniform int uPalette;
+      uniform float uDark;
+      uniform float uWhiteGlow; // 1.0 = WHITE GLOW, 0.0 = v3 DARK INK
+      uniform float uScale;
+      uniform float uBlend;
+      uniform float uDisp;
+      uniform float uBlur;
+      uniform float uGlow;
+      uniform float uCrease;
+      uniform float uForm; // blue shade on the side facing away from the light
+      uniform sampler2D uTypeTex; // R = title, G = tool logos
+      uniform vec4 uLobes[7];
+      uniform float uLens; // 1 = the liquid shows the B channel (inner title) instead of R
+
+      // Static hash + Interleaved Gradient Noise (keeps v3's lush airbrush grain & blur with ZERO jitter!)
+      float hash12(vec2 p) {
+        vec3 p3 = fract(vec3(p.xyx) * 0.1031);
+        p3 += dot(p3, p3.yzx + 33.33);
+        return fract((p3.x + p3.y) * p3.z);
+      }
+
+      float ign(vec2 fragCoord) {
+        return fract(52.9829189 * fract(dot(fragCoord, vec2(0.06711056, 0.00583715))));
+      }
+
+      float smin(float a, float b, float k) {
+        float h = clamp(0.5 + 0.5 * (b - a) / max(k, 0.0001), 0.0, 1.0);
+        return mix(b, a, h) - k * h * (1.0 - h);
+      }
+
+      // Lobe centres (xyz) and radii (w) come from lobesAt() in JS, so the type and the liquid share one source.
+      float mapFluid(vec3 p, float ph) {
+        float k = mix(0.12, 0.34, uBlend) * uScale;
+        vec3 zS = vec3(1.0, 1.0, 1.08);
+        float d = (length((p - uLobes[0].xyz) * zS) - uLobes[0].w) / 1.08;
+        for (int i = 1; i < 7; i++) {
+          float kk = k * (i < 3 ? 1.0 : (i < 5 ? 0.92 : 0.62));
+          d = smin(d, (length((p - uLobes[i].xyz) * zS) - uLobes[i].w) / 1.08, kk);
+        }
+        return d;
+      }
+
+      vec3 calcNormal(vec3 p, float ph) {
+        float e = 0.0024;
+        vec2 k = vec2(1.0, -1.0);
+        return normalize(
+          k.xyy * mapFluid(p + k.xyy * e, ph) +
+          k.yyx * mapFluid(p + k.yyx * e, ph) +
+          k.yxy * mapFluid(p + k.yxy * e, ph) +
+          k.xxx * mapFluid(p + k.xxx * e, ph)
+        );
+      }
+
+      // Exact v3 curated optical airbrush palettes!
+      vec3 evalPalette(float u, float v, float fres, out vec3 haloTone) {
+        u = clamp(u, 0.0, 1.0);
+        v = clamp(v, 0.0, 1.0);
+        if (uPalette == 0) {
+          // FROST BLUE (v3 exact: Deep Royal -> Electric Azure -> Luminous Aqua -> Milky Ice)
+          vec3 c0 = vec3(0.02, 0.28, 0.94);
+          vec3 c1 = vec3(0.14, 0.56, 1.00);
+          vec3 c2 = vec3(0.36, 0.90, 1.00);
+          vec3 c3 = vec3(0.76, 0.91, 1.00);
+          vec3 col = mix(c0, c1, smoothstep(0.06, 0.50, u));
+          col = mix(col, c2, smoothstep(0.35, 0.88, 1.0 - v * 0.72 + u * 0.22));
+          haloTone = vec3(0.32, 0.86, 1.00);
+          return mix(col, c3, pow(fres, 1.65) * (uDark > 0.5 ? 0.45 : 0.76));
+        }
+        if (uPalette == 1) {
+          // THERMAL (v3 exact: Cobalt -> Ice Sky -> Periwinkle -> Coral -> Sun Yellow)
+          vec3 c0 = vec3(0.07, 0.25, 0.86);
+          vec3 c1 = vec3(0.50, 0.78, 0.99);
+          vec3 c2 = vec3(0.38, 0.36, 0.80);
+          vec3 c3 = vec3(0.99, 0.34, 0.16);
+          vec3 c4 = vec3(1.00, 0.82, 0.14);
+          vec3 col = mix(c0, c1, smoothstep(0.08, 0.34, u));
+          col = mix(col, c2, smoothstep(0.32, 0.55, u));
+          col = mix(col, c3, smoothstep(0.50, 0.78, u));
+          col = mix(col, c4, smoothstep(0.74, 0.98, u));
+          haloTone = mix(vec3(0.45, 0.90, 1.0), vec3(1.0, 0.74, 0.26), smoothstep(0.35, 0.75, u));
+          return mix(col, haloTone, pow(fres, 2.0) * 0.56);
+        }
+        if (uPalette == 2) {
+          // LILAC PEACH (v3 exact: Apricot -> Rose Pink -> Electric Lilac -> Ice Periwinkle)
+          vec3 c0 = vec3(1.00, 0.81, 0.73);
+          vec3 c1 = vec3(1.00, 0.58, 0.90);
+          vec3 c2 = vec3(0.72, 0.44, 1.00);
+          vec3 c3 = vec3(0.66, 0.82, 1.00);
+          vec3 col = mix(c0, c1, smoothstep(0.08, 0.48, u));
+          col = mix(col, c2, smoothstep(0.40, 0.84, v * 0.6 + u * 0.4));
+          haloTone = vec3(0.84, 0.70, 1.00);
+          return mix(col, c3, pow(fres, 1.65) * 0.64);
+        }
+        // SPECTRAL AURA (v3 exact)
+        vec3 s0 = vec3(0.98, 0.22, 0.12);
+        vec3 s1 = vec3(0.26, 0.79, 0.54);
+        vec3 s2 = vec3(0.92, 0.10, 0.50);
+        vec3 s3 = vec3(0.16, 0.30, 0.92);
+        vec3 s4 = vec3(1.00, 0.82, 0.24);
+        vec3 col = mix(s0, s1, smoothstep(0.10, 0.42, v));
+        col = mix(col, s2, smoothstep(0.35, 0.72, u));
+        col = mix(col, s3, smoothstep(0.55, 0.92, v * 0.68 + (1.0 - u) * 0.32));
+        haloTone = vec3(0.48, 0.92, 1.00);
+        return mix(col, s4, pow(fres, 1.8) * 0.66);
+      }
+
+      // v3's signature Gaussian Vogel-disk Optical Airbrush Blur — upgraded to 28 taps with STATIC IGN rotation
+      // -> keeps 100% of v3's silky optical blur & airbrush softness with ZERO trembling!
+      float sampleBlurredType(vec2 uv, float radius) {
+        if (uv.x < 0.0 || uv.x > 1.0 || uv.y < 0.0 || uv.y > 1.0) return 0.0;
+        if (radius < 0.0004) return mix(texture(uTypeTex, uv).r, texture(uTypeTex, uv).b, uLens);
+        float acc = 0.0;
+        float wSum = 0.0;
+        float rot = ign(gl_FragCoord.xy) * TAU;
+        for (int i = 0; i < 28; i++) {
+          float fi = float(i);
+          float ang = fi * 2.3999632 + rot;
+          float r = sqrt((fi + 0.5) / 28.0) * radius;
+          vec2 off = vec2(cos(ang), sin(ang)) * r * vec2(1.25, 1.0);
+          float w = exp(-r * r / max(radius * radius * 0.42, 1e-6));
+          vec4 tx = texture(uTypeTex, clamp(uv + off, 0.0, 1.0));
+          acc += mix(tx.r, tx.b, uLens) * w;
+          wSum += w;
+        }
+        return acc / wSum;
+      }
+
+      // Logos stay much sharper than the title so they remain recognisable through the liquid
+      float sampleLogo(vec2 uv, float radius) {
+        float acc = 0.0;
+        float rot = ign(gl_FragCoord.xy) * TAU;
+        for (int i = 0; i < 10; i++) {
+          float ang = float(i) * 2.3999632 + rot;
+          float r = sqrt((float(i) + 0.5) / 10.0) * radius;
+          acc += texture(uTypeTex, uv + vec2(cos(ang), sin(ang)) * r * vec2(1.25, 1.0)).g;
+        }
+        return acc / 10.0;
+      }
+
+      void main() {
+        float ph = (uTime / 12.0) * TAU;
+        vec2 uv = vUv;
+        float aspect = uRes.x / uRes.y; // 0.8
+        vec2 pScreen = (uv - 0.5) * vec2(aspect * 2.0, 2.0); // x in [-0.8, 0.8], y in [-1, 1]
+
+        // Exact v3 tactile paper white (micro fibers + warm print grain) or charcoal
+        float paperFib = (hash12(floor(gl_FragCoord.xy * 0.8)) - 0.5) * 0.018
+                       + (hash12(gl_FragCoord.xy) - 0.5) * 0.020;
+        vec3 bgWhite = vec3(1.0) + vec3(paperFib * 0.6);
+        vec3 bgDark  = vec3(0.080, 0.082, 0.088) + vec3(paperFib * 0.7);
+        vec3 bg = mix(bgWhite, bgDark, uDark);
+
+        // Exact v3 soft airbrushed colored cast shadow below the sculpture
+        float dShadow = mapFluid(vec3(pScreen - vec2(0.02, -0.14), 0.0), ph);
+        vec3 tmpH;
+        vec3 shadowHue = evalPalette(pScreen.x * 0.5 + 0.5, 0.5, 0.15, tmpH);
+        float shadowMask = exp(-max(dShadow + 0.06, 0.0) * 9.0) * (uDark > 0.5 ? 0.22 : 0.34);
+        vec3 col = mix(bg, mix(bg, shadowHue, 0.80), shadowMask);
+
+        // Crisp central Korean title on fine paper
+        vec2 typeUv = vec2(uv.x, 1.0 - uv.y);
+        float crispType = texture(uTypeTex, typeUv).r;
+        vec3 inkCol = mix(vec3(0.075, 0.082, 0.105), vec3(0.95, 0.96, 0.98), uDark);
+        col = mix(col, inkCol, crispType * 0.94);
+
+        // Gentle telephoto perspective (keeps v3's exact full scale + subtle 3D depth!)
+        vec3 ro = vec3(pScreen * 0.94, 2.4);
+        vec3 rd = normalize(vec3(pScreen * 0.06, -1.0));
+
+        float t = 0.0;
+        float minD = 1e5;
+        bool hit = false;
+        vec3 hitPos = vec3(0.0);
+
+        for (int i = 0; i < 90; i++) {
+          vec3 pos = ro + rd * t;
+          float d = mapFluid(pos, ph);
+          minD = min(minD, d);
+          if (d < 0.0016) {
+            hit = true;
+            hitPos = pos;
+            break;
+          }
+          t += d;
+          if (t > 4.6) break;
+        }
+
+        if (hit) {
+          vec3 N = calcNormal(hitPos, ph);
+          float ndv = clamp(dot(N, -rd), 0.0, 1.0);
+          float fres = 1.0 - ndv;
+
+          float innerD = -mapFluid(hitPos + rd * 0.16, ph);
+          float thickness = clamp(innerD * 3.0 + ndv * 0.45, 0.0, 1.0);
+
+          float gu = clamp(hitPos.x * 0.52 + 0.5 + N.x * 0.24 + 0.06 * sin(ph), 0.0, 1.0);
+          float gv = clamp(hitPos.y * 0.48 + 0.5 + N.y * 0.22 + 0.05 * cos(ph), 0.0, 1.0);
+          vec3 haloTone;
+          vec3 baseHue = evalPalette(gu, gv, fres, haloTone);
+
+          // Exact v3 velvety wrap illumination (ZERO shiny plastic!)
+          vec3 L1 = normalize(vec3(-0.5, 0.78, 0.88));
+          float wrap = clamp((dot(N, L1) + 0.65) / 1.65, 0.0, 1.0);
+          vec3 bodyCol = baseHue * mix(0.84, 1.08, wrap);
+          // Open surface leaves the liquid quickly along its normal; inside a fold it does not
+          float fold = 1.0 - clamp((mapFluid(hitPos + N * 0.05, ph) / 0.05 + mapFluid(hitPos + N * 0.13, ph) / 0.13) * 0.54, 0.0, 1.0);
+          fold = smoothstep(0.04, 0.55, fold) * uCrease;
+          bodyCol = mix(bodyCol, baseHue * vec3(0.18, 0.46, 0.86), fold);
+          bodyCol = mix(bodyCol, baseHue * vec3(0.22, 0.56, 0.92), (1.0 - smoothstep(0.50, 0.96, wrap)) * uForm);
+
+          // Exact v3 Cauchy RGB Chromatic Dispersion + Gaussian Optical Airbrush Blur!
+          float refrAmt = (0.020 + 0.032 * thickness) * uDisp;
+          float dispSpread = 0.24 * uDisp;
+          vec2 uvR = typeUv - N.xy * refrAmt * (1.0 - dispSpread);
+          vec2 uvG = typeUv - N.xy * refrAmt;
+          vec2 uvB = typeUv - N.xy * refrAmt * (1.0 + dispSpread);
+
+          float blurR = mix(0.0035, 0.019, thickness * uBlur) * mix(1.0, 0.55, uLens);
+          float tR = sampleBlurredType(uvR, blurR);
+          float tG = sampleBlurredType(uvG, blurR);
+          float tB = sampleBlurredType(uvB, blurR);
+          float logo = sampleLogo(uvG, blurR * 0.16);
+          vec3 blurredMask = max(vec3(tR, tG, tB), vec3(logo));
+
+          vec3 refracted = bodyCol;
+
+          if (uWhiteGlow > 0.5) {
+            // WHITE GLOW MODE built DIRECTLY on v3's Gaussian airbrush blur!
+            // 1) Deepen body subtly so glowing soft-white airbrush letters pop cleanly
+            vec3 richBody = mix(bodyCol, bodyCol * bodyCol * 0.55 + bodyCol * 0.48, 0.42 * (1.0 - uDark));
+            // 2) Second wider optical Gaussian airbrush halo (true photographic bloom, NOT hard SDF neon!)
+            float wideGlow = sampleBlurredType(uvG, blurR * 2.5 + 0.014 * uGlow);
+            float insideVis = smoothstep(0.06, 0.46, ndv);
+
+            // Soft colored halation bleed around the optically blurred white letters
+            refracted = richBody + haloTone * wideGlow * (0.52 * uGlow * insideVis);
+            // Blazing soft-blurred white letterforms with subtle RGB optical edge fringes!
+            vec3 whiteBloom = mix(vec3(0.92, 0.98, 1.0), vec3(1.0), clamp(uGlow, 0.0, 1.0));
+            refracted = mix(refracted, whiteBloom, blurredMask * (0.95 * insideVis));
+            // Boost slightly where thick blurred white overlaps
+            refracted += haloTone * (wideGlow * (1.0 - tG)) * (0.35 * uGlow * insideVis);
+          } else {
+            // Exact v3 DARK INK mode
+            vec3 deepTint = (uDark > 0.5)
+              ? mix(vec3(0.98, 0.99, 1.0), bodyCol * 1.35, 0.28)
+              : mix(bodyCol * 0.18, vec3(0.01, 0.05, 0.34), 0.56);
+            vec3 inkMask = blurredMask * (0.84 * smoothstep(0.06, 0.48, ndv));
+            refracted = mix(bodyCol, deepTint, inkMask);
+          }
+
+          // Exact v3 delicate top-left soft airbrush glass sheen
+          float sheen = pow(clamp(dot(N, normalize(vec3(-0.34, 0.72, 0.76))), 0.0, 1.0), 10.0);
+          refracted = mix(refracted, vec3(1.0), sheen * (uDark > 0.5 ? 0.18 : 0.44));
+
+          // Exact v3 silky frosted milky rim halo on white paper / spectral edge glow on charcoal
+          if (uDark < 0.5) {
+            vec3 rimTarget = mix(bgWhite, mix(baseHue, haloTone, 0.4 * uGlow), 0.24 + 0.14 * uGlow);
+            refracted = mix(refracted, rimTarget, pow(fres, 1.75) * 0.70);
+          } else {
+            vec3 rimCol = evalPalette(fract(gu + 0.20), gv, 1.0, tmpH);
+            refracted += rimCol * pow(fres, 2.2) * (0.36 + 0.20 * uGlow);
+          }
+
+          float volAlpha = smoothstep(0.0, 0.38, ndv) * 0.88 + 0.12;
+          col = mix(col, refracted, volAlpha);
+        } else {
+          // v3 silky outer airbrush mist halo + subtle extra radiance from uGlow
+          float halo = exp(-max(minD, 0.0) * mix(24.0, 9.5, clamp(uBlur * 0.65 + uGlow * 0.35, 0.0, 1.0)));
+          vec3 mistHalo;
+          vec3 mistHue = evalPalette(pScreen.x * 0.5 + 0.5, pScreen.y * 0.45 + 0.5, 0.65, mistHalo);
+          if (uDark > 0.5) {
+            col += mix(mistHue, mistHalo, 0.4) * halo * (0.24 + 0.22 * uGlow);
+          } else {
+            col = mix(col, mix(bgWhite, mix(mistHue, mistHalo, 0.35), 0.38 + 0.16 * uGlow), halo * (0.36 + 0.20 * uGlow));
+          }
+        }
+
+        // Exact v3 tactile airbrush stipple grain (STATIC per pixel -> rich texture, ZERO jitter!)
+        float g1 = hash12(gl_FragCoord.xy + vec2(13.7, 7.1));
+        float g2 = hash12(gl_FragCoord.xy * 1.17 - vec2(5.3, 19.7));
+        float grain = (g1 + g2) * 0.5 - 0.5;
+        float grainAmp = mix(0.032, 0.105, uBlur) * (uDark > 0.5 ? 1.25 : 0.90);
+        col += vec3(grain * grainAmp);
+
+        fragColor = vec4(clamp(col, 0.0, 1.0), 1.0);
+      }
+    `;
+
+    const boards = [...document.querySelectorAll('section[data-artboard="01-cover"]')].map((el) => ({
+      el, out: el.querySelector(".lens-canvas").getContext("2d"), visible: true, dirty: true, glyphs: [], marks: [],
+    }));
+    const text = [...document.querySelectorAll(".lens-title")].map((e) => e.textContent).join("");
+    await document.fonts.load('800 100px "Pretendard Variable"', text);
+
+    // One WebGL context renders every board in turn, so the shader compiles only once.
+    const glCanvas = document.createElement("canvas");
+    glCanvas.width = W; glCanvas.height = H;
+    const gl = glCanvas.getContext("webgl2", { antialias: false, alpha: false, preserveDrawingBuffer: true });
+    if (!gl) throw new Error("WebGL2 required");
+    const prog = gl.createProgram();
+    for (const [type, src] of [[gl.VERTEX_SHADER, VS], [gl.FRAGMENT_SHADER, FS]]) {
+      const sh = gl.createShader(type);
+      gl.shaderSource(sh, src);
+      gl.compileShader(sh);
+      if (!gl.getShaderParameter(sh, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(sh));
+      gl.attachShader(prog, sh);
+    }
+    gl.linkProgram(prog);
+    if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(prog));
+    gl.useProgram(prog);
+    gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
+    const aPos = gl.getAttribLocation(prog, "aPos");
+    gl.enableVertexAttribArray(aPos);
+    gl.vertexAttribPointer(aPos, 2, gl.FLOAT, false, 0, 0);
+    gl.bindTexture(gl.TEXTURE_2D, gl.createTexture());
+    for (const [k, v] of [["MIN_FILTER", "LINEAR"], ["MAG_FILTER", "LINEAR"], ["WRAP_S", "CLAMP_TO_EDGE"], ["WRAP_T", "CLAMP_TO_EDGE"]])
+      gl.texParameteri(gl.TEXTURE_2D, gl["TEXTURE_" + k], gl[v]);
+    const u = (n) => gl.getUniformLocation(prog, n);
+    gl.uniform2f(u("uRes"), W, H);
+    gl.uniform1i(u("uPalette"), 0);
+    gl.uniform1f(u("uDark"), 0);
+    gl.uniform1f(u("uWhiteGlow"), 1);
+    gl.uniform1f(u("uScale"), FIELD_SCALE);
+    gl.uniform1f(u("uBlend"), LOOK.blend);
+    gl.uniform1f(u("uDisp"), LOOK.disp);
+    gl.uniform1f(u("uBlur"), LOOK.blur);
+    gl.uniform1f(u("uGlow"), LOOK.glow);
+    gl.uniform1f(u("uCrease"), LOOK.crease);
+    gl.uniform1f(u("uForm"), LOOK.form);
+    const uTime = u("uTime"), uLobes = u("uLobes[0]"), uLens = u("uLens");
+
+    const typeCanvas = document.createElement("canvas");
+    typeCanvas.width = W; typeCanvas.height = H;
+    const ctx = typeCanvas.getContext("2d");
+
+    function readLayout(b) {
+      b.dirty = false;
+      const box = b.el.getBoundingClientRect();
+      if (!box.width) return;
+      const s = W / box.width;
+      const rel = (r) => ({ x: (r.left + r.width / 2 - box.left) * s, y: (r.top + r.height / 2 - box.top) * s, w: r.width * s, h: r.height * s });
+      const shown = (e) => { const c = getComputedStyle(e); return c.display !== "none" && c.visibility !== "hidden" && +c.opacity > 0; };
+      const range = document.createRange();
+      b.glyphs = [];
+      for (const e of b.el.querySelectorAll(".lens-title")) {
+        if (!shown(e)) continue;
+        const size = parseFloat(getComputedStyle(e).fontSize);
+        const row = [];
+        const walk = document.createTreeWalker(e, NodeFilter.SHOW_TEXT);
+        for (let n; (n = walk.nextNode()); ) {
+          for (let i = 0; i < n.length; i++) {
+            if (!n.data[i].trim()) continue;
+            range.setStart(n, i); range.setEnd(n, i + 1);
+            const r = rel(range.getBoundingClientRect());
+            row.push({ ch: n.data[i], size, ...r, layer: e.dataset.layer || "both", seed: row.length });
+          }
+        }
+        b.glyphs.push(...row);
+      }
+      b.marks = [...b.el.querySelectorAll(".lens-logo, .lens-plus")].filter(shown).map((e) => {
+        const r = rel(e.getBoundingClientRect()), vb = e.viewBox.baseVal;
+        return {
+          ...r, vb, path: new Path2D(e.querySelector("path").getAttribute("d")),
+          logo: e.classList.contains("lens-logo"),
+        };
+      });
+    }
+
+    function render(b, t) {
+      if (b.dirty) readLayout(b);
+      ctx.globalCompositeOperation = "source-over";
+      ctx.fillStyle = "#000";
+      ctx.fillRect(0, 0, W, H);
+      ctx.globalCompositeOperation = "lighter";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      for (const g of b.glyphs) {
+        // R = title on paper, B = title inside the liquid
+        ctx.fillStyle = { both: "#f0f", outer: "#f00", inner: "#00f" }[g.layer];
+        let w = WEIGHT;
+        if (g.layer === "inner") {
+          const s = 0.5 + 0.5 * Math.sin((t / LOOP) * TAU * 3 - g.seed * 1.1);
+          w = Math.round(LENS_WEIGHT[0] + (LENS_WEIGHT[1] - LENS_WEIGHT[0]) * s);
+        }
+        ctx.font = `${w} ${g.size}px "Pretendard Variable"`;
+        ctx.fillText(g.ch, g.x, g.y);
+      }
+      for (const m of b.marks) {
+        ctx.save();
+        ctx.fillStyle = m.logo ? "#0f0" : "#f00"; // G = inside the liquid only
+        ctx.translate(m.x - m.w / 2, m.y - m.h / 2);
+        ctx.scale(m.w / m.vb.width, m.h / m.vb.height);
+        ctx.fill(m.path, "evenodd");
+        ctx.restore();
+      }
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, typeCanvas);
+      gl.viewport(0, 0, W, H);
+      gl.uniform1f(uTime, t);
+      gl.uniform1f(uLens, 1);
+      gl.uniform4fv(uLobes, lobesAt((t / LOOP) * TAU).flat());
+      gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+      b.out.drawImage(glCanvas, 0, 0);
+    }
+
+    // Re-read the layout when text or board overrides change
+    const markDirty = () => boards.forEach((b) => { b.dirty = true; });
+    const watch = { subtree: true, childList: true, characterData: true, attributes: true };
+    new MutationObserver(markDirty).observe(document.head, watch);
+    for (const b of boards) new MutationObserver(markDirty).observe(b.el, watch);
+    new ResizeObserver(markDirty).observe(document.body);
+    const seen = new IntersectionObserver((es) => {
+      for (const e of es) { const b = boards.find((x) => x.el === e.target); b.visible = e.isIntersecting; b.dirty = true; }
+    });
+    boards.forEach((b) => seen.observe(b.el));
+
+    window.__RENDER_COVER__ = (t) => { state.playing = false; state.t = t; boards.forEach((b) => render(b, t)); };
+    window.__COVER__ = boards;
+    window.__COVER_READY__ = true;
+
+    // Only visible boards draw, capped at 30fps; a paused board redraws only after an edit.
+    let last = performance.now();
+    function tick(now) {
+      requestAnimationFrame(tick);
+      if (now - last < 1000 / FPS - 2) return;
+      if (state.playing) state.t = (state.t + Math.min(0.1, (now - last) / 1000)) % LOOP;
+      last = now;
+      for (const b of boards) if (b.visible && (state.playing || b.dirty)) render(b, state.t);
+    }
+    requestAnimationFrame(tick);
   </script>
 </body>
 </html>
